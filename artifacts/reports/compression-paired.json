@@ -1,0 +1,60 @@
+{
+  "metric": "Recall@5",
+  "delta": "shorter minus 768d, paired by original query",
+  "results": {
+    "native_hindi": {
+      "512": {
+        "mean": 0.010166666666666666,
+        "low": 0.0019999999999999996,
+        "high": 0.01983333333333333,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      },
+      "256": {
+        "mean": -0.007333333333333334,
+        "low": -0.05200833333333334,
+        "high": 0.03899999999999999,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      },
+      "128": {
+        "mean": -0.035166666666666666,
+        "low": -0.08070416666666666,
+        "high": 0.007333333333333334,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      }
+    },
+    "itrans_romanised": {
+      "512": {
+        "mean": 0.008,
+        "low": -0.019000000000000003,
+        "high": 0.045,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      },
+      "256": {
+        "mean": 0.013666666666666662,
+        "low": -0.018333333333333337,
+        "high": 0.05000833333333333,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      },
+      "128": {
+        "mean": -0.02,
+        "low": -0.05,
+        "high": 0.0075,
+        "groups": 100,
+        "resamples": 1000,
+        "seed": 42
+      }
+    }
+  },
+  "raw_vector_storage_reduction_128": 0.8333333333333334,
+  "limitation": "Exploratory small-sample analysis; no broad equivalence claim"
+}
