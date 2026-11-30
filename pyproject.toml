@@ -4,11 +4,23 @@ version = "0.1.0"
 description = "Hindi-English search robustness and embedding compression workbench"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "numpy>=2.2,<3", "pydantic>=2.10,<3", "fastapi>=0.115,<1",
-  "uvicorn>=0.34,<1", "sqlalchemy>=2.0,<3", "psycopg[binary]>=3.2,<4",
-  "pgvector>=0.3,<1", "alembic>=1.14,<2", "rank-bm25>=0.2.2,<1",
-  "sentence-transformers>=5,<7", "huggingface-hub>=0.34,<2",
-  "torch>=2.6,<3", "peft>=0.17,<1", "typer>=0.15,<1", "httpx>=0.28,<1"
+  "numpy>=2.2,<3",
+  "pydantic>=2.10,<3",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.2,<4",
+  "pgvector>=0.3,<1",
+  "alembic>=1.14,<2",
+  "rank-bm25>=0.2.2,<1",
+  "sentence-transformers>=5,<7",
+  "huggingface-hub>=0.34,<2",
+  "torch>=2.6,<3",
+  "peft>=0.17,<1",
+  "typer>=0.15,<1",
+  "httpx>=0.28,<1",
+  "indic-transliteration>=2.3.83",
+  "regex>=2026.11.30",
 ]
 
 [project.optional-dependencies]
