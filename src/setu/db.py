@@ -42,7 +42,7 @@ class EmbeddingRow(Base):
     corpus_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     model_id: Mapped[str] = mapped_column(String, primary_key=True)
     dimension: Mapped[int] = mapped_column(Integer)
-    embedding = mapped_column(Vector())
+    embedding = mapped_column(Vector(), nullable=False)
     __table_args__ = (
         ForeignKeyConstraint(["document_id", "corpus_id"], ["documents.id", "documents.corpus_id"]),
         ForeignKeyConstraint(["model_id", "dimension"], ["model_versions.id", "model_versions.dimension"]),

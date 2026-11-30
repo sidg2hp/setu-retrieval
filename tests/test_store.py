@@ -56,3 +56,18 @@ def test_database_cosine_ranking_and_dimension_validation(store):
     assert hits[0][0] == data.documents[0].id
     with pytest.raises(ValueError, match="dimension"):
         store.dense_search("fixture", data.corpus_hash, [1., 0., 0.], 1)
+
+
+def test_database_itself_rejects_missing_embedding(store):
+    from sqlalchemy import insert
+    from sqlalchemy.exc import IntegrityError
+    from setu.db import EmbeddingRow
+
+    data = load_dataset()
+    store.ingest(data)
+    store.add_model("fixture", "fixture", "abc", 2)
+    with pytest.raises(IntegrityError):
+        with store.engine.begin() as connection:
+            connection.execute(insert(EmbeddingRow).values(
+                document_id=data.documents[0].id, corpus_id=data.corpus_hash,
+                model_id="fixture", dimension=2, embedding=None))
