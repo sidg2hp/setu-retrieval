@@ -11,7 +11,7 @@
 - [x] Desktop/mobile browser flows and three-view automated WCAG checks pass.
 - [x] A non-root CPU image performs actual Hindi retrieval through the gateway.
 - [x] Local GPU latency and concurrency behavior are measured with scope and sample counts.
-- [ ] Fresh-clone/fresh-database reconstruction report saved.
+- [x] Fresh-clone/fresh-database reconstruction report saved.
 - [ ] Independent whole-branch review completed and important findings resolved.
 - [ ] Final checks pass on the release revision.
 - [ ] GitHub commit history and release links verified.

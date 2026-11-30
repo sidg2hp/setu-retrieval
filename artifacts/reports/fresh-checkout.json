@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "git_sha": "4bc7d01b45663bc3562ec9d768e875eec08a3bce",
+  "elapsed_s": 92.53665459994227,
+  "commands": [
+    {
+      "command": "-m setu.cli validate-data",
+      "exit_code": 0,
+      "output_tail": "{\"documents\": 160, \"queries\": 800, \"corpus_hash\": \"c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310\", \"human_reviewed\": false}\n"
+    },
+    {
+      "command": "-m alembic upgrade head",
+      "exit_code": 0,
+      "output_tail": ""
+    },
+    {
+      "command": "-m setu.cli benchmark --split dev",
+      "exit_code": 0,
+      "output_tail": "dev bm25: macro Recall@5=0.9111\ndev e5: macro Recall@5=0.9833\ndev normalized: macro Recall@5=0.9833\ndev hybrid: macro Recall@5=0.9111\ndev nandi-768: macro Recall@5=1.0000\ndev nandi-512: macro Recall@5=1.0000\ndev nandi-256: macro Recall@5=1.0000\ndev nandi-128: macro Recall@5=1.0000\n199/199 [00:00<00:00, 1410.73it/s]\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:  18%|#7        | 55/311 [00:00<00:00, 540.63it/s]\nLoading weights:  39%|###8      | 120/311 [00:00<00:00, 589.79it/s]\nLoading weights:  62%|######2   | 193/311 [00:00<00:00, 650.95it/s]\nLoading weights:  83%|########3 | 259/311 [00:00<00:00, 452.15it/s]\nLoading weights: 100%|##########| 311/311 [00:00<00:00, 459.67it/s]\nLoading weights: 100%|##########| 311/311 [00:00<00:00, 492.69it/s]\n"
+    },
+    {
+      "command": "-m setu.cli seed",
+      "exit_code": 0,
+      "output_tail": "{\"active\": {\"e5\": {\"model_id\": \"e5-614241f622f5-384-l2\", \"corpus_id\": \"c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310\", \"revision\": \"614241f622f53c4eeff9890bdc4f31cfecc418b3\", \"dimension\": 384}, \"nandi\": {\"model_id\": \"nandi-7bbb72aff919-128-l2\", \"corpus_id\": \"c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310\", \"revision\": \"7bbb72aff9193062c55556adeee631f0c3057c93\", \"dimension\": 128}}, \"documents\": 160}\n"
+    },
+    {
+      "command": "-m pytest -q",
+      "exit_code": 0,
+      "output_tail": "...................................                                      [100%]\n35 passed in 10.76s\n"
+    },
+    {
+      "command": "npm.cmd ci",
+      "exit_code": 0,
+      "output_tail": "\nadded 76 packages, and audited 77 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+    },
+    {
+      "command": "npm.cmd run build",
+      "exit_code": 0,
+      "output_tail": "nrope-latin-wght-normal-DHIcAJRg.woff2                    24.84 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-BlDd6KY1.woff2   50.42 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-BeyktMLo.woff2   53.72 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-CdOJmQ4E.woff    68.47 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-B5tDaqnD.woff    71.67 kB\ndist/assets/index-Bzb68fNP.css                                          24.04 kB \u2502 gzip:  8.11 kB\ndist/assets/Evaluation-CD_ncgk_.js                                       4.32 kB \u2502 gzip:  1.78 kB\ndist/assets/Methodology-CojA7blP.js                                      4.86 kB \u2502 gzip:  1.93 kB\ndist/assets/index-3GAS_M2j.js                                          234.20 kB \u2502 gzip: 73.61 kB\n\u2713 built in 1.18s\n"
+    }
+  ],
+  "isolation": "fresh Git clone, fresh PostgreSQL database, fresh frontend node_modules",
+  "reused": "existing pinned Python dependency environment and downloaded Hub weights",
+  "limitation": "This verifies application reconstruction, not a second OS installation"
+}
