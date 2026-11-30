@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "corpus_hash": "c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310",
+  "git_sha": "565f57248373897381af2773d4089e155d92b62e",
+  "models": {
+    "e5": {
+      "id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "max_length": 256,
+      "custom_code": false
+    },
+    "nandi": {
+      "id": "FrontiersMind/EmbeddingNandi-150M",
+      "revision": "7bbb72aff9193062c55556adeee631f0c3057c93",
+      "dimension": 768,
+      "max_length": 256,
+      "custom_code": true
+    }
+  },
+  "methods": {
+    "bm25": {
+      "slices": {
+        "english": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 0.8611111111111112,
+          "ndcg@10": 0.8957340346272057,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 0.9111111111111111,
+      "raw_vector_bytes": 0,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.3012500237673521,
+      "ranking_p95_ms": 0.44484022073447643,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "e5": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9861111111111112,
+          "ndcg@10": 0.9897480487103183,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 0.9444444444444444,
+          "mrr@10": 0.8587962962962963,
+          "ndcg@10": 0.8935224985159798,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.9444444444444444,
+            "low": 0.8333333333333334,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9722222222222222,
+          "ndcg@10": 0.9794960974206366,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9722222222222222,
+          "ndcg@10": 0.9794960974206366,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 0.9722222222222222,
+          "mrr@10": 0.9101851851851852,
+          "ndcg@10": 0.9310212669114346,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.9722222222222222,
+            "low": 0.9166666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 0.9833333333333334,
+      "raw_vector_bytes": 245760,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.2377500059083104,
+      "ranking_p95_ms": 0.4992650705389677,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "normalized": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9861111111111112,
+          "ndcg@10": 0.9897480487103183,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 0.9444444444444444,
+          "mrr@10": 0.8587962962962963,
+          "ndcg@10": 0.8935224985159798,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.9444444444444444,
+            "low": 0.8333333333333334,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9722222222222222,
+          "ndcg@10": 0.9794960974206366,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9722222222222222,
+          "ndcg@10": 0.9794960974206366,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 0.9722222222222222,
+          "mrr@10": 0.9101851851851852,
+          "ndcg@10": 0.9310212669114346,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.9722222222222222,
+            "low": 0.9166666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 0.9833333333333334,
+      "raw_vector_bytes": 245760,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.235549989156425,
+      "ranking_p95_ms": 0.5485549801960584,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "hybrid": {
+      "slices": {
+        "english": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.902854938271605,
+          "ndcg@10": 0.9239379690521005,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8888888888888888,
+          "ndcg@10": 0.8888888888888888,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 0.8888888888888888,
+          "mrr@10": 0.8944444444444445,
+          "ndcg@10": 0.9049480459065493,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.8888888888888888,
+            "low": 0.6666666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9120370370370369,
+          "ndcg@10": 0.9348513546627024,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 0.9111111111111111,
+      "raw_vector_bytes": 245760,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 1.262350007891655,
+      "ranking_p95_ms": 1.8660702160559588,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "adapted": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9861111111111112,
+          "ndcg@10": 0.9897480487103183,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 0.9722222222222222,
+          "mrr@10": 0.9268518518518518,
+          "ndcg@10": 0.9445810972634854,
+          "count": 36,
+          "recall_interval": {
+            "mean": 0.9722222222222222,
+            "low": 0.9166666666666666,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9861111111111112,
+          "ndcg@10": 0.9897480487103183,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9125000000000001,
+          "ndcg@10": 0.9330898605493615,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 0.9944444444444445,
+      "raw_vector_bytes": 245760,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.18279999494552612,
+      "ranking_p95_ms": 0.38694002432748653,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "nandi-768": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9583333333333334,
+          "ndcg@10": 0.9692441461309548,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 1.0,
+      "raw_vector_bytes": 491520,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.2888999879360199,
+      "ranking_p95_ms": 0.7531100185587996,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "nandi-512": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 1.0,
+      "raw_vector_bytes": 327680,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.3212500596418977,
+      "ranking_p95_ms": 0.7166249793954192,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "nandi-256": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9583333333333334,
+          "ndcg@10": 0.9692441461309548,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 1.0,
+      "raw_vector_bytes": 163840,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.23845001123845577,
+      "ranking_p95_ms": 0.44224999146535987,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    },
+    "nandi-128": {
+      "slices": {
+        "english": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9861111111111112,
+          "ndcg@10": 0.9897480487103183,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hindi": {
+          "recall@5": 1.0,
+          "mrr@10": 0.9583333333333334,
+          "ndcg@10": 0.9692441461309548,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "hinglish": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "noisy": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "romanised": {
+          "recall@5": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "count": 36,
+          "recall_interval": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "groups": 9,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "queries": 180,
+      "macro_recall@5": 1.0,
+      "raw_vector_bytes": 81920,
+      "ranking_samples": 180,
+      "ranking_p50_ms": 0.19014987628906965,
+      "ranking_p95_ms": 0.4445699974894522,
+      "timing_scope": "cached query vectors + exact ranking; encoder excluded"
+    }
+  },
+  "documents": 160,
+  "queries": 180,
+  "synthetic": true,
+  "human_reviewed": false,
+  "cluster_unit": "semantic template (all brands and script variants together)",
+  "limitations": [
+    "Agent-authored synthetic collection; no human review yet",
+    "Repeated fictional-brand policy templates; small candidate pool",
+    "Intervals describe sampled templates, not all Hindi speakers"
+  ]
+}

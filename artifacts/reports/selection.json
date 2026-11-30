@@ -1,0 +1,7 @@
+{
+  "method": "nandi-128",
+  "corpus_hash": "c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310",
+  "selected_on": "dev",
+  "git_sha": "565f57248373897381af2773d4089e155d92b62e",
+  "rule": "macro Recall@5, noisy Recall@5, stable method-name tie-break"
+}
