@@ -1,0 +1,58 @@
+import os
+
+import numpy as np
+import pytest
+from sqlalchemy import create_engine, text
+
+from setu.data import load_dataset
+from setu.store import Store
+
+pytestmark = pytest.mark.integration
+
+
+@pytest.fixture
+def store():
+    url = os.environ.get("SETU_TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("SETU_TEST_DATABASE_URL is required for database integration")
+    # Each test owns an isolated PostgreSQL schema, never deletes application data.
+    import uuid
+
+    schema = "test_" + uuid.uuid4().hex
+    admin = create_engine(url)
+    with admin.begin() as connection:
+        connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+    engine = create_engine(url, connect_args={"options": f"-csearch_path={schema},public"})
+    instance = Store(engine)
+    instance.initialize()
+    yield instance
+    engine.dispose()
+    with admin.begin() as connection:
+        connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+    admin.dispose()
+
+
+def test_ingestion_is_idempotent_and_incomplete_index_cannot_activate(store):
+    data = load_dataset()
+    store.ingest(data)
+    store.ingest(data)
+    assert len(store.documents(data.corpus_hash)) == 160
+    store.add_model("fixture", "fixture", "abc", 2)
+    with pytest.raises(ValueError, match="incomplete"):
+        store.activate("fixture", data.corpus_hash)
+
+
+def test_database_cosine_ranking_and_dimension_validation(store):
+    data = load_dataset()
+    store.ingest(data)
+    store.add_model("fixture", "fixture", "abc", 2)
+    vectors = np.tile([0., 1.], (160, 1)).astype(np.float32)
+    vectors[0] = [1., 0.]
+    store.ingest_embeddings("fixture", data.corpus_hash,
+                            [d.id for d in data.documents], vectors)
+    store.activate("fixture", data.corpus_hash)
+    hits = store.dense_search("fixture", data.corpus_hash, [1., 0.], 1)
+    assert hits[0][0] == data.documents[0].id
+    with pytest.raises(ValueError, match="dimension"):
+        store.dense_search("fixture", data.corpus_hash, [1., 0., 0.], 1)
