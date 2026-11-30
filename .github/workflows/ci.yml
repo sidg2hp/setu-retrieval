@@ -16,12 +16,17 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       SETU_DATABASE_URL: postgresql+psycopg://setu:setu_test_only@localhost:5432/setu_test
+      SETU_TEST_DATABASE_URL: postgresql+psycopg://setu:setu_test_only@localhost:5432/setu_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked --extra dev
-      - run: uv run ruff check src tests
-      - run: uv run pytest -m 'not model'
+      - run: uv venv --python 3.12
+      - run: uv pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install --no-deps -r requirements-cpu.txt
+      - run: uv pip install --no-deps -e .
+      - run: uv pip install pytest==9.2.0 ruff==0.17.6 httpx2==2.17.0
+      - run: uv run --no-sync ruff check src tests scripts
+      - run: uv run --no-sync pytest -m 'not model'
   web:
     runs-on: ubuntu-latest
     steps:
