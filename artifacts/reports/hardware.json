@@ -1,0 +1,15 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "total_vram_mb": 6143.5,
+  "cuda_runtime": "12.8",
+  "device_used": "cuda",
+  "warm_samples": 20,
+  "warm_p50_ms": 13.299199985340238,
+  "warm_p95_ms": 16.931000165641308,
+  "peak_allocated_mb": 458.12451171875,
+  "peak_reserved_mb": 484.0
+}

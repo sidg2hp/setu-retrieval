@@ -1,0 +1,13 @@
+{
+  "model": "e5",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "device": "cuda",
+  "scores": [
+    0.8463563919067383,
+    0.7838468551635742
+  ],
+  "dimension": 384,
+  "elapsed_s": 154.62184539996088,
+  "nearest_document": "refund",
+  "verified": true
+}
