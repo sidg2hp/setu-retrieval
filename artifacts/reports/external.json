@@ -1,0 +1,380 @@
+{
+  "dataset": "MIRACL Hindi dev",
+  "queries": 200,
+  "original_queries": 100,
+  "candidate_documents": 3342,
+  "candidate_protocol": "Union of all judged Hindi dev positives and negatives",
+  "topics_revision": "5be20db9509754dadad47689368639fcec739c00",
+  "corpus_revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+  "content_hash": "e55d1a7f48d99a98ecc4e6ea33796edb109e92424be3f921c244a071bd5af408",
+  "query_ids": [
+    "1008914#0",
+    "1056884#0",
+    "10907#0",
+    "1093041#0",
+    "1093848#0",
+    "1129369#0",
+    "1142514#0",
+    "1157146#0",
+    "1177052#0",
+    "1179431#0",
+    "11820#0",
+    "1231587#0",
+    "1270408#0",
+    "1278892#0",
+    "1286330#0",
+    "13085#0",
+    "1320852#0",
+    "1336456#0",
+    "165041#0",
+    "182462#0",
+    "183449#0",
+    "189229#0",
+    "189885#0",
+    "190817#0",
+    "20617#0",
+    "228776#0",
+    "228852#0",
+    "229221#0",
+    "229301#0",
+    "229540#0",
+    "229658#0",
+    "229676#0",
+    "229749#0",
+    "229856#0",
+    "229883#0",
+    "229949#0",
+    "230231#0",
+    "230791#0",
+    "230815#0",
+    "230816#0",
+    "230981#0",
+    "231114#0",
+    "231176#0",
+    "231248#0",
+    "231360#0",
+    "231425#0",
+    "23770#0",
+    "249020#0",
+    "318934#0",
+    "33877#0",
+    "34984#0",
+    "382416#0",
+    "400034#0",
+    "400113#0",
+    "41553#0",
+    "427081#0",
+    "432353#0",
+    "44629#0",
+    "45210#0",
+    "475002#0",
+    "479601#0",
+    "504917#0",
+    "51132#0",
+    "57186#0",
+    "596773#0",
+    "60482#0",
+    "60526#0",
+    "608133#0",
+    "661917#0",
+    "674967#0",
+    "703838#0",
+    "707104#0",
+    "71502#0",
+    "735999#0",
+    "741349#0",
+    "7469#0",
+    "753875#0",
+    "760190#0",
+    "766823#0",
+    "769779#0",
+    "796476#0",
+    "797393#0",
+    "807128#0",
+    "808231#0",
+    "809041#0",
+    "821572#0",
+    "834198#0",
+    "841008#0",
+    "868259#0",
+    "881715#0",
+    "883571#0",
+    "890150#0",
+    "896356#0",
+    "93266#0",
+    "94289#0",
+    "953321#0",
+    "95604#0",
+    "979199#0",
+    "981991#0",
+    "985205#0"
+  ],
+  "seed": 42,
+  "methods": {
+    "bm25": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.5456666666666666,
+          "mrr@10": 0.5043769841269843,
+          "ndcg@10": 0.5193758297715203,
+          "recall_interval": {
+            "mean": 0.5456666666666666,
+            "low": 0.472825,
+            "high": 0.6246833333333334,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.03,
+          "mrr@10": 0.018333333333333333,
+          "ndcg@10": 0.021309297535714578,
+          "recall_interval": {
+            "mean": 0.03,
+            "low": 0.0,
+            "high": 0.07,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 0
+    },
+    "e5-384": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.7426666666666667,
+          "mrr@10": 0.6587460317460319,
+          "ndcg@10": 0.6807613071496971,
+          "recall_interval": {
+            "mean": 0.7426666666666667,
+            "low": 0.6734916666666667,
+            "high": 0.810175,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.012,
+          "mrr@10": 0.009206349206349208,
+          "ndcg@10": 0.014450954439912414,
+          "recall_interval": {
+            "mean": 0.012,
+            "low": 0.0,
+            "high": 0.034049999999999955,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 5133312
+    },
+    "nandi-768": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.7228333333333333,
+          "mrr@10": 0.6921507936507936,
+          "ndcg@10": 0.708308621017009,
+          "recall_interval": {
+            "mean": 0.7228333333333333,
+            "low": 0.6523041666666667,
+            "high": 0.79435,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.22483333333333333,
+          "mrr@10": 0.24807936507936507,
+          "ndcg@10": 0.2334336741203314,
+          "recall_interval": {
+            "mean": 0.22483333333333333,
+            "low": 0.15449583333333333,
+            "high": 0.29784166666666667,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 10266624
+    },
+    "nandi-512": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.733,
+          "mrr@10": 0.6939285714285713,
+          "ndcg@10": 0.7043051852435185,
+          "recall_interval": {
+            "mean": 0.733,
+            "low": 0.6628041666666666,
+            "high": 0.8048458333333331,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.2328333333333333,
+          "mrr@10": 0.23994444444444443,
+          "ndcg@10": 0.2230064860267114,
+          "recall_interval": {
+            "mean": 0.2328333333333333,
+            "low": 0.16333333333333336,
+            "high": 0.30785833333333334,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 6844416
+    },
+    "nandi-256": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.7155,
+          "mrr@10": 0.7117619047619048,
+          "ndcg@10": 0.7140881558842811,
+          "recall_interval": {
+            "mean": 0.7155,
+            "low": 0.6411666666666668,
+            "high": 0.7868375,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.23850000000000002,
+          "mrr@10": 0.24242857142857144,
+          "ndcg@10": 0.22607009668932154,
+          "recall_interval": {
+            "mean": 0.23850000000000002,
+            "low": 0.16631666666666667,
+            "high": 0.312,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 3422208
+    },
+    "nandi-128": {
+      "slices": {
+        "native_hindi": {
+          "recall@5": 0.6876666666666668,
+          "mrr@10": 0.6895,
+          "ndcg@10": 0.6833228180892731,
+          "recall_interval": {
+            "mean": 0.6876666666666668,
+            "low": 0.613325,
+            "high": 0.7558708333333334,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        },
+        "itrans_romanised": {
+          "recall@5": 0.20483333333333334,
+          "mrr@10": 0.22178968253968254,
+          "ndcg@10": 0.2049662176605333,
+          "recall_interval": {
+            "mean": 0.20483333333333334,
+            "low": 0.13878333333333334,
+            "high": 0.27600416666666666,
+            "groups": 100,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "raw_vector_bytes": 1711104
+    }
+  },
+  "paired_roman_minus_native_recall": {
+    "bm25": {
+      "mean": -0.5156666666666666,
+      "low": -0.5963333333333334,
+      "high": -0.4343166666666667,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "e5-384": {
+      "mean": -0.7306666666666666,
+      "low": -0.7990208333333333,
+      "high": -0.6606333333333334,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "nandi-768": {
+      "mean": -0.49800000000000005,
+      "low": -0.5965041666666667,
+      "high": -0.4106458333333334,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "nandi-512": {
+      "mean": -0.5001666666666668,
+      "low": -0.5984,
+      "high": -0.4070750000000001,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "nandi-256": {
+      "mean": -0.47700000000000004,
+      "low": -0.5800375,
+      "high": -0.3828208333333334,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "nandi-128": {
+      "mean": -0.48283333333333334,
+      "low": -0.5738375,
+      "high": -0.39546666666666663,
+      "groups": 100,
+      "resamples": 1000,
+      "seed": 42
+    }
+  },
+  "created_at_unix": 1796063592.7788024,
+  "models": {
+    "e5": {
+      "id": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "max_length": 256,
+      "custom_code": false
+    },
+    "nandi": {
+      "id": "FrontiersMind/EmbeddingNandi-150M",
+      "revision": "7bbb72aff9193062c55556adeee631f0c3057c93",
+      "dimension": 768,
+      "max_length": 256,
+      "custom_code": true
+    }
+  },
+  "limitations": [
+    "Sampled qrels-derived pool, not official full-corpus MIRACL scores",
+    "Romanisation is deterministic ITRANS, not human-written Hinglish",
+    "No manual verification of transformed queries",
+    "E5 was trained on MIRACL training data; other model contamination is unknown",
+    "Inputs truncated to 256 tokens; run does not test long-context capability"
+  ],
+  "sources": [
+    "https://huggingface.co/datasets/miracl/miracl",
+    "https://huggingface.co/datasets/miracl/miracl-corpus"
+  ],
+  "license_note": "Hub cards label Apache-2.0; Wikipedia-derived passage attribution and underlying terms remain relevant. Raw data stays in ignored cache."
+}
