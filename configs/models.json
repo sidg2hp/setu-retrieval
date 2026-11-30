@@ -1,0 +1,16 @@
+{
+  "e5": {
+    "id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "max_length": 256,
+    "custom_code": false
+  },
+  "nandi": {
+    "id": "FrontiersMind/EmbeddingNandi-150M",
+    "revision": "7bbb72aff9193062c55556adeee631f0c3057c93",
+    "dimension": 768,
+    "max_length": 256,
+    "custom_code": true
+  }
+}
