@@ -1,0 +1,38 @@
+import { chromium, expect } from '@playwright/test';
+import { copyFile, mkdir } from 'node:fs/promises';
+
+await mkdir('../work/videos', { recursive: true });
+await mkdir('../docs/demo', { recursive: true });
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 },
+  recordVideo: { dir: '../work/videos', size: { width: 1280, height: 900 } } });
+const page = await context.newPage();
+const video = page.video();
+await page.goto('http://127.0.0.1:5173/');
+await page.waitForLoadState('networkidle');
+await page.waitForTimeout(2200);
+await page.getByLabel('Search query').fill('Tara: मेरा रिफंड कब आएगा?');
+await page.getByRole('button', { name: 'Search passages', exact: true }).click();
+await expect(page.getByTestId('source-panel')).toBeVisible({ timeout: 90000 });
+await page.getByTestId('source-panel').scrollIntoViewIfNeeded();
+await page.waitForTimeout(3000);
+await page.getByLabel('Search query').scrollIntoViewIfNeeded();
+await page.getByLabel('Search query').fill('Tara: refund kb milega?');
+await page.getByRole('checkbox', { name: 'Compare with BM25' }).check();
+await page.getByRole('button', { name: 'Search passages', exact: true }).click();
+await expect(page.getByRole('heading', { name: 'BM25 comparison' })).toBeVisible();
+await page.getByRole('heading', { name: 'BM25 comparison' }).scrollIntoViewIfNeeded();
+await page.waitForTimeout(2800);
+await page.getByRole('button', { name: 'Evaluation', exact: true }).click();
+await expect(page.getByRole('table')).toBeVisible();
+await page.waitForTimeout(3500);
+await page.getByRole('heading', { name: 'What does a smaller index cost?' }).scrollIntoViewIfNeeded();
+await page.waitForTimeout(3500);
+await page.getByRole('button', { name: 'Methodology', exact: true }).click();
+await page.waitForTimeout(3000);
+await page.getByRole('button', { name: 'Search Lab', exact: true }).click();
+await page.waitForTimeout(1800);
+await context.close();
+await copyFile(await video.path(), '../docs/demo/setu-walkthrough.webm');
+await browser.close();
+console.log('Recorded an automated real-UI walkthrough; no narration or invented results.');

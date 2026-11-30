@@ -1,7 +1,8 @@
 {
   "status": "passed",
-  "git_sha": "4bc7d01b45663bc3562ec9d768e875eec08a3bce",
-  "elapsed_s": 92.53665459994227,
+  "published_reports_unchanged": true,
+  "git_sha": "177ed092a335fa094ecfe90a0137d583893659dc",
+  "elapsed_s": 59.57929170015268,
   "commands": [
     {
       "command": "-m setu.cli validate-data",
@@ -14,9 +15,9 @@
       "output_tail": ""
     },
     {
-      "command": "-m setu.cli benchmark --split dev",
+      "command": "-m setu.cli prepare",
       "exit_code": 0,
-      "output_tail": "dev bm25: macro Recall@5=0.9111\ndev e5: macro Recall@5=0.9833\ndev normalized: macro Recall@5=0.9833\ndev hybrid: macro Recall@5=0.9111\ndev nandi-768: macro Recall@5=1.0000\ndev nandi-512: macro Recall@5=1.0000\ndev nandi-256: macro Recall@5=1.0000\ndev nandi-128: macro Recall@5=1.0000\n199/199 [00:00<00:00, 1410.73it/s]\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:  18%|#7        | 55/311 [00:00<00:00, 540.63it/s]\nLoading weights:  39%|###8      | 120/311 [00:00<00:00, 589.79it/s]\nLoading weights:  62%|######2   | 193/311 [00:00<00:00, 650.95it/s]\nLoading weights:  83%|########3 | 259/311 [00:00<00:00, 452.15it/s]\nLoading weights: 100%|##########| 311/311 [00:00<00:00, 459.67it/s]\nLoading weights: 100%|##########| 311/311 [00:00<00:00, 492.69it/s]\n"
+      "output_tail": "{\"e5\": {\"documents\": 160, \"dimension\": 384}, \"nandi\": {\"documents\": 160, \"dimension\": 768}}\n          | 0/199 [00:00<?, ?it/s]\nLoading weights:  40%|####      | 80/199 [00:00<00:00, 774.10it/s]\nLoading weights: 100%|##########| 199/199 [00:00<00:00, 1130.99it/s]\n\nLoading weights:   0%|          | 0/311 [00:00<?, ?it/s]\nLoading weights:  25%|##5       | 78/311 [00:00<00:00, 753.15it/s]\nLoading weights:  52%|#####2    | 162/311 [00:00<00:00, 798.81it/s]\nLoading weights:  78%|#######7  | 242/311 [00:00<00:00, 788.60it/s]\nLoading weights: 100%|##########| 311/311 [00:00<00:00, 807.11it/s]\n"
     },
     {
       "command": "-m setu.cli seed",
@@ -26,17 +27,17 @@
     {
       "command": "-m pytest -q",
       "exit_code": 0,
-      "output_tail": "...................................                                      [100%]\n35 passed in 10.76s\n"
+      "output_tail": "................................................                         [100%]\n48 passed in 12.97s\n"
     },
     {
       "command": "npm.cmd ci",
       "exit_code": 0,
-      "output_tail": "\nadded 76 packages, and audited 77 packages in 6s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
+      "output_tail": "\nadded 76 packages, and audited 77 packages in 5s\n\n11 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
     },
     {
       "command": "npm.cmd run build",
       "exit_code": 0,
-      "output_tail": "nrope-latin-wght-normal-DHIcAJRg.woff2                    24.84 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-BlDd6KY1.woff2   50.42 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-BeyktMLo.woff2   53.72 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-CdOJmQ4E.woff    68.47 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-B5tDaqnD.woff    71.67 kB\ndist/assets/index-Bzb68fNP.css                                          24.04 kB \u2502 gzip:  8.11 kB\ndist/assets/Evaluation-CD_ncgk_.js                                       4.32 kB \u2502 gzip:  1.78 kB\ndist/assets/Methodology-CojA7blP.js                                      4.86 kB \u2502 gzip:  1.93 kB\ndist/assets/index-3GAS_M2j.js                                          234.20 kB \u2502 gzip: 73.61 kB\n\u2713 built in 1.18s\n"
+      "output_tail": "nrope-latin-wght-normal-DHIcAJRg.woff2                    24.84 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-BlDd6KY1.woff2   50.42 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-BeyktMLo.woff2   53.72 kB\ndist/assets/noto-sans-devanagari-devanagari-400-normal-CdOJmQ4E.woff    68.47 kB\ndist/assets/noto-sans-devanagari-devanagari-600-normal-B5tDaqnD.woff    71.67 kB\ndist/assets/index-Bzb68fNP.css                                          24.04 kB \u2502 gzip:  8.11 kB\ndist/assets/Evaluation-tYfaqLc4.js                                       4.32 kB \u2502 gzip:  1.77 kB\ndist/assets/Methodology-Cp-yEsl8.js                                      4.86 kB \u2502 gzip:  1.92 kB\ndist/assets/index-diynkaTt.js                                          234.37 kB \u2502 gzip: 73.66 kB\n\u2713 built in 957ms\n"
     }
   ],
   "isolation": "fresh Git clone, fresh PostgreSQL database, fresh frontend node_modules",

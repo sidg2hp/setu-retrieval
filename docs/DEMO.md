@@ -32,4 +32,6 @@ Show the mobile layout, versioned PostgreSQL index, model pinning, one-slot conc
 
 ![Mobile layout](screenshots/search-mobile.png)
 
-Screenshots come from actual browser sessions. `web/scripts/capture.mjs` reproduces them against the local API; no fictional results are used. A narrated video has not been fabricated. Record it personally after rehearsing the actual findings.
+Screenshots come from actual browser sessions. `web/scripts/capture.mjs` reproduces them against the local API; no fictional results are used.
+
+An [automated browser walkthrough](https://github.com/sidg2hp/setu-retrieval/releases/download/v0.1.0/setu-walkthrough.webm) shows actual Hindi search, spelling noise, same-corpus comparison and measured evaluation. Reproduce it with `node scripts/record-demo.mjs` from `web`. It is a scripted UI recording, without narration. Record a personally narrated version after rehearsing the actual findings.

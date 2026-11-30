@@ -5,8 +5,8 @@
   "device": "cpu",
   "processing_mode": "hosted",
   "source_id": "refund_time-tara",
-  "first_request_including_load_ms": 36918.803954000396,
-  "verification_wall_seconds": 37.198236600030214,
+  "first_request_including_load_ms": 15596.211572001266,
+  "verification_wall_seconds": 15.706751700025052,
   "checks": [
     "static frontend",
     "readiness",

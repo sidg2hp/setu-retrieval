@@ -31,7 +31,7 @@ The controlled synthetic collection has 160 passages and 800 queries. E5 develop
 
 Actual RTX 3050 run: 40 adaptation steps in 28.6 seconds; approximately 626 MiB peak allocated CUDA tensors. Local warm API p50/p95 measured 112/193 ms over 20 requests. These are small local measurements, not production load guarantees. The non-root CPU image also passed a real Hindi search through its gateway.
 
-See [research report](docs/RESEARCH.md), [failure analysis](docs/FAILURE_ANALYSIS.md), and [machine-readable artifacts](artifacts/reports/).
+See [research report](docs/RESEARCH.md), [failure analysis](docs/FAILURE_ANALYSIS.md), and [machine-readable artifacts](artifacts/reports/). An [automated real-UI walkthrough](https://github.com/sidg2hp/setu-retrieval/releases/download/v0.1.0/setu-walkthrough.webm) is included with the release.
 
 ## Run locally
 

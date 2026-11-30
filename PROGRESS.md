@@ -34,7 +34,7 @@ Ruling: CPU release uses a pinned export of the runtime graph, with official CPU
 Ruling: readiness checks metadata/database state, while model warm-up is explicit. The measured CPU first inference took 36.9 seconds including load/download; documentation does not promise immediate cold inference.
 Regression fixed: test schemas now use explicit SQLAlchemy schema translation. Search-path-only reflection had reused public application tables after seeding. Removed only test-created fixture model/index rows, kept the original application data, and verified the isolated tests pass.
 
-Final review: fresh reviewer on 29610fa found no critical issue and six important issues. All accepted; details and correction regressions are in docs/RELEASE_REVIEW.md. Correction suite: 48 tests passed with actual PostgreSQL integration. Final rebuild/reconstruction and GitHub CI follow.
+Final review: fresh reviewer on 29610fa found no critical issue and six important issues. All accepted; details and correction regressions are in docs/RELEASE_REVIEW.md. Correction suite: 48 tests passed with actual PostgreSQL integration. Corrected fresh reconstruction passes and preserves all published evidence. GitHub Python/database and frontend CI pass on 177ed09. Public repository: https://github.com/sidg2hp/setu-retrieval.
 Final: fixed incomplete seed metadata contract — model/adapter/preprocessing/length mismatch regressions RED→GREEN.
 Final: fixed KB unit corruption — five mixed-script quantity/unit regressions RED→GREEN.
 Final: fixed cross-corpus BM25 comparison — actual PostgreSQL two-corpus regression RED→GREEN; frontend pins and checks corpus ID.

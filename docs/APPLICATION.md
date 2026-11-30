@@ -14,9 +14,9 @@ I also ran a 40-step E5 LoRA experiment on my RTX 3050 6 GB. It slightly improve
 
 The working system includes a responsive Hindi-capable frontend, FastAPI, PostgreSQL/pgvector, corpus/model version checks, migrations, explicit inference admission limits, browser/accessibility tests and a verified non-root CPU deployment. The code and initial synthetic data were developed with AI assistance; review status and provenance are explicit.
 
-Repository: [insert actual repository URL]
-Research report: [insert repository docs/RESEARCH.md URL]
-Demo: [insert personally recorded walkthrough, or use the verified screenshot walkthrough]
+Repository: https://github.com/sidg2hp/setu-retrieval
+Research report: https://github.com/sidg2hp/setu-retrieval/blob/v0.1.0/docs/RESEARCH.md
+Demo walkthrough: https://github.com/sidg2hp/setu-retrieval/blob/v0.1.0/docs/DEMO.md
 
 I would be interested in extending this into independently reviewed natural Hinglish evaluation and more rigorous efficiency experiments with your team.
 
