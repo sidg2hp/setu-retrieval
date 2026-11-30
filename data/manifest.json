@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "documents": 160,
+  "queries": 800,
+  "template_groups": 40,
+  "synthetic": true,
+  "human_reviewed": false,
+  "warning": "Repeated brand templates; controlled synthetic domain study only",
+  "query_splits": {
+    "train": 520,
+    "dev": 180,
+    "test": 100
+  }
+}

@@ -24,6 +24,7 @@ class Document(StrictModel):
     title: str = Field(min_length=1)
     body: str = Field(min_length=1)
     domain: str = Field(min_length=1)
+    template_group: str = ""
     source_label: str = "Original fictional Setu policy; agent authored"
 
     @field_validator("id", "family_id", "title", "body", "domain", mode="before")
