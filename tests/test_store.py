@@ -23,7 +23,11 @@ def store():
     with admin.begin() as connection:
         connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         connection.execute(text(f'CREATE SCHEMA "{schema}"'))
-    engine = create_engine(url, connect_args={"options": f"-csearch_path={schema},public"})
+    engine = create_engine(
+        url,
+        connect_args={"options": f"-csearch_path={schema},public"},
+        execution_options={"schema_translate_map": {None: schema}},
+    )
     instance = Store(engine)
     instance.initialize()
     yield instance
