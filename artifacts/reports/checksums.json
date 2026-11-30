@@ -1,0 +1,22 @@
+{
+  "algorithm": "SHA-256",
+  "text_normalization": "CRLF to LF only",
+  "files": {
+    "artifacts/reports/api-performance.json": "cd11b310f27e1cdc703249d2db5d63cf7cf7bfd8bb72e14e945ce431abaedebf",
+    "artifacts/reports/compression-paired.json": "b381187ae44a1e43785ab143ba0a21e9b18c16a57e3317629b586d0f796dcf4c",
+    "artifacts/reports/container-verification-initial.json": "43a571c807c8e9eb9f88816d2fedc134839f4264e43a7ae20e91c61c9281db90",
+    "artifacts/reports/container-verification.json": "dcd8137217ed52359bb4d37d160959ae58bbd022b2b135b17203700a150d46b1",
+    "artifacts/reports/dev.json": "a049b884f31a290f456fcaba369b7800b75969425e3e9dd640d836d09f90e92f",
+    "artifacts/reports/external-per-query.jsonl": "17c5a272c9ee49dc69ebb8d829cfe465e033e921571d480ebac98c8fc94df735",
+    "artifacts/reports/external.json": "df047463528a01c1c01a9e7477787305d8b3d4804239b036a9b293f5afc2a8b9",
+    "artifacts/reports/fresh-checkout.json": "225156caad28710fd5babed8b0c09b50b0c81aadb2f864d499a27f1bf3e1a1c2",
+    "artifacts/reports/hardware.json": "de956e1b3f4bb2525731f9ec27c8dead021996fd5f6622b2944d34fb5d6e23fe",
+    "artifacts/reports/per-query-dev.jsonl": "f42a13406330f5a4c1352dc3bc7b791b779ac3d6c2c75ee591e9e3d657b91ea9",
+    "artifacts/reports/per-query-test.jsonl": "e239ac166fecd7c7dfe9eb87fce4f5fc7dc54102a164464bbb33bea215cae660",
+    "artifacts/reports/selection.json": "75ad40785dbc15dff6666274b7b522bba5e2b9060de078004debf966389048de",
+    "artifacts/reports/smoke-e5.json": "a134ef0d1f0d10f19a9d89591a5a4b9485f5f00230dbcbe5a787b4e02d1e93a6",
+    "artifacts/reports/smoke-nandi.json": "8db56dd2f9bcdf97310c867eeed1d9b339d49771e086244760e75569f1824eb6",
+    "artifacts/reports/test.json": "a951b9a2e685cb4daab247a6e860387f3ce9c155820678a6eb98e1c087b8ef95",
+    "artifacts/reports/training.json": "80763bdec30e35b7338f869fd53f4f108fc78f3bfc1cfa7903558f854dbca5e5"
+  }
+}
