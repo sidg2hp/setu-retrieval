@@ -1,0 +1,13 @@
+{
+  "model": "nandi",
+  "revision": "7bbb72aff9193062c55556adeee631f0c3057c93",
+  "device": "cuda",
+  "scores": [
+    0.6105741858482361,
+    0.20255917310714722
+  ],
+  "dimension": 768,
+  "elapsed_s": 145.34082359983586,
+  "nearest_document": "refund",
+  "verified": true
+}
