@@ -1,0 +1,21 @@
+import { chromium } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+await mkdir('../docs/screenshots', { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
+await page.goto('http://127.0.0.1:5173/');
+await page.waitForLoadState('networkidle');
+await page.screenshot({ path: '../docs/screenshots/search-desktop.png', fullPage: true });
+await page.getByLabel('Search query').fill('Tara: मेरा रिफंड कब आएगा?');
+await page.getByRole('button', { name: 'Search passages', exact: true }).click();
+await page.getByTestId('source-panel').waitFor({ timeout: 90000 });
+await page.screenshot({ path: '../docs/screenshots/search-results.png', fullPage: true });
+await page.getByRole('button', { name: 'Evaluation', exact: true }).click();
+await page.getByRole('table').first().waitFor();
+await page.screenshot({ path: '../docs/screenshots/evaluation.png', fullPage: true });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.getByRole('button', { name: 'Search Lab', exact: true }).click();
+await page.screenshot({ path: '../docs/screenshots/search-mobile.png', fullPage: true });
+await browser.close();
+console.log('Captured desktop, results, evaluation, and mobile screenshots.');
