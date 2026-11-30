@@ -21,10 +21,16 @@ def test_liveness_is_separate_from_readiness_and_database_error_is_redacted():
         assert "password" not in response.text.lower()
 
 
-@pytest.mark.parametrize("payload", [
-    {"query": " "}, {"query": "x" * 1001}, {"query": "refund", "top_k": 21},
-    {"query": "refund", "top_k": True}, {"query": "refund", "method": "imaginary"},
-])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"query": " "},
+        {"query": "x" * 1001},
+        {"query": "refund", "top_k": 21},
+        {"query": "refund", "top_k": True},
+        {"query": "refund", "method": "imaginary"},
+    ],
+)
 def test_invalid_requests_are_rejected_without_inference(payload):
     with TestClient(create_app(store=UnavailableStore())) as client:
         assert client.post("/api/v1/search", json=payload).status_code == 422

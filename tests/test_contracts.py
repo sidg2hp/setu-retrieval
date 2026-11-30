@@ -15,8 +15,14 @@ def test_contracts_reject_blank_and_out_of_bounds_inputs():
 
 
 def test_query_variants_are_explicit_and_review_never_defaults_to_human():
-    query = Query(id="q1", family_id="f1", text="refund?", variant="english",
-                  split="train", relevant_ids=["d1"])
+    query = Query(
+        id="q1",
+        family_id="f1",
+        text="refund?",
+        variant="english",
+        split="train",
+        relevant_ids=["d1"],
+    )
     assert query.review_status == "agent_authored"
     with pytest.raises(ValidationError):
         Query(**{**query.model_dump(), "variant": "unknown"})

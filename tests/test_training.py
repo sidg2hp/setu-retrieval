@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from setu.training import contrastive_loss, mine_triples
 from setu.data import load_dataset
+from setu.training import contrastive_loss, mine_triples
 
 
 def test_mining_excludes_held_out_and_all_known_positives():
@@ -22,11 +22,13 @@ def test_mining_excludes_held_out_and_all_known_positives():
 def test_contrastive_objective_rewards_true_positive_over_wrong_match():
     import torch
 
-    query = torch.tensor([[1., 0.]])
-    positive = torch.tensor([[1., 0.]])
-    negative = torch.tensor([[[0., 1.], [-1., 0.]]])
+    query = torch.tensor([[1.0, 0.0]])
+    positive = torch.tensor([[1.0, 0.0]])
+    negative = torch.tensor([[[0.0, 1.0], [-1.0, 0.0]]])
     good = contrastive_loss(query, positive, negative)
-    bad = contrastive_loss(query, torch.tensor([[0., 1.]]), torch.tensor([[[1., 0.], [-1., 0.]]]))
+    bad = contrastive_loss(
+        query, torch.tensor([[0.0, 1.0]]), torch.tensor([[[1.0, 0.0], [-1.0, 0.0]]])
+    )
     assert good.item() < bad.item()
     with pytest.raises(ValueError):
         contrastive_loss(query, positive, torch.empty((1, 0, 2)))

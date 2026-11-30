@@ -1,4 +1,5 @@
 """Bounded MIRACL Hindi evaluation; qrels-derived candidate pool, not official scores."""
+
 import gzip
 import hashlib
 import json
@@ -58,8 +59,10 @@ def run_external(sample_size: int = 100) -> dict:
     download(f"{base}/topics/topics.miracl-v1.0-hi-dev.tsv", CACHE / "topics.tsv")
     download(f"{base}/qrels/qrels.miracl-v1.0-hi-dev.tsv", CACHE / "qrels.tsv")
     positives, pool = read_qrels(CACHE / "qrels.tsv")
-    topics = dict(line.split("\t", 1) for line in
-                  (CACHE / "topics.tsv").read_text(encoding="utf-8").splitlines())
+    topics = dict(
+        line.split("\t", 1)
+        for line in (CACHE / "topics.tsv").read_text(encoding="utf-8").splitlines()
+    )
     selected = sorted(random.Random(42).sample(sorted(set(topics) & set(positives)), sample_size))
     documents_file = CACHE / "candidate-documents.json"
     if documents_file.exists():
@@ -68,8 +71,11 @@ def run_external(sample_size: int = 100) -> dict:
         documents = {}
         for part in [0, 1]:
             path = CACHE / f"docs-{part}.jsonl.gz"
-            download(f"https://huggingface.co/datasets/miracl/miracl-corpus/resolve/"
-                     f"{CORPUS_REVISION}/miracl-corpus-v1.0-hi/docs-{part}.jsonl.gz", path)
+            download(
+                f"https://huggingface.co/datasets/miracl/miracl-corpus/resolve/"
+                f"{CORPUS_REVISION}/miracl-corpus-v1.0-hi/docs-{part}.jsonl.gz",
+                path,
+            )
             with gzip.open(path, "rt", encoding="utf-8") as stream:
                 for line in stream:
                     doc = json.loads(line)
@@ -80,12 +86,20 @@ def run_external(sample_size: int = 100) -> dict:
         raise ValueError("Candidate pool is missing judged documents")
     ids = sorted(documents)
     texts = [documents[id_]["text"] for id_ in ids]
-    queries = [{"id": f"{id_}-{variant}", "original_id": id_, "variant": variant,
-                "text": topics[id_] if variant == "native_hindi" else romanise(topics[id_])}
-               for id_ in selected for variant in ["native_hindi", "itrans_romanised"]]
+    queries = [
+        {
+            "id": f"{id_}-{variant}",
+            "original_id": id_,
+            "variant": variant,
+            "text": topics[id_] if variant == "native_hindi" else romanise(topics[id_]),
+        }
+        for id_ in selected
+        for variant in ["native_hindi", "itrans_romanised"]
+    ]
     query_ids = [q["id"] for q in queries]
-    content_hash = hashlib.sha256(json.dumps([texts, queries], ensure_ascii=False,
-                                             sort_keys=True).encode()).hexdigest()
+    content_hash = hashlib.sha256(
+        json.dumps([texts, queries], ensure_ascii=False, sort_keys=True).encode()
+    ).hexdigest()
     lexical = LexicalIndex(texts, ids)
     results = {}
     details = []
@@ -95,16 +109,23 @@ def run_external(sample_size: int = 100) -> dict:
         for query in queries:
             ranked = [id_ for id_, _ in ranker(query)]
             metrics = score_ranking(ranked, positives[query["original_id"]])
-            row = {"query_id": query["original_id"], "variant": query["variant"],
-                   "method": name, **metrics}
+            row = {
+                "query_id": query["original_id"],
+                "variant": query["variant"],
+                "method": name,
+                **metrics,
+            }
             slices[query["variant"]].append(row)
             details.append(row)
         result = {}
         for variant, rows in slices.items():
-            result[variant] = {metric: float(np.mean([r[metric] for r in rows]))
-                               for metric in ["recall@5", "mrr@10", "ndcg@10"]}
+            result[variant] = {
+                metric: float(np.mean([r[metric] for r in rows]))
+                for metric in ["recall@5", "mrr@10", "ndcg@10"]
+            }
             result[variant]["recall_interval"] = grouped_interval(
-                [(row["query_id"], row["recall@5"]) for row in rows])
+                [(row["query_id"], row["recall@5"]) for row in rows]
+            )
         results[name] = {"slices": result, "raw_vector_bytes": bytes_}
         print(f"external {name}: {json.dumps(result)}", flush=True)
 
@@ -116,11 +137,18 @@ def run_external(sample_size: int = 100) -> dict:
         try:
             for label, values, row_ids, kind in [
                 ("documents", texts, ids, "document"),
-                ("queries", [q["text"] for q in queries], query_ids, "query")]:
+                ("queries", [q["text"] for q in queries], query_ids, "query"),
+            ]:
                 path = ROOT / f"artifacts/indexes/miracl-{name}-{label}"
-                metadata = {"model": name, "revision": config["revision"],
-                            "corpus_hash": content_hash, "dimension": config["dimension"],
-                            "ids": row_ids, "normalization": "l2", "max_length": 256}
+                metadata = {
+                    "model": name,
+                    "revision": config["revision"],
+                    "corpus_hash": content_hash,
+                    "dimension": config["dimension"],
+                    "ids": row_ids,
+                    "normalization": "l2",
+                    "max_length": 256,
+                }
                 try:
                     matrix, _ = load_index(path, metadata)
                 except (FileNotFoundError, ValueError):
@@ -134,37 +162,65 @@ def run_external(sample_size: int = 100) -> dict:
                 encoder.close()
         doc_vectors, query_vectors = vectors
         positions = {q["id"]: i for i, q in enumerate(queries)}
-        for dimension in ([384] if name == "e5" else [768, 512, 256, 128]):
+        for dimension in [384] if name == "e5" else [768, 512, 256, 128]:
             docs = doc_vectors if name == "e5" else truncate_normalize(doc_vectors, dimension)
-            qvectors = query_vectors if name == "e5" else truncate_normalize(query_vectors, dimension)
-            measure(f"{name}-{dimension}", lambda q, d=docs, v=qvectors:
-                    dense_rank(v[positions[q["id"]]], d, ids, 10), docs.nbytes)
+            qvectors = (
+                query_vectors if name == "e5" else truncate_normalize(query_vectors, dimension)
+            )
+            measure(
+                f"{name}-{dimension}",
+                lambda q, d=docs, v=qvectors: dense_rank(v[positions[q["id"]]], d, ids, 10),
+                docs.nbytes,
+            )
     # Paired deltas retain query identity; no claim that ITRANS is natural Hinglish.
     paired = {}
     for name in results:
-        by_variant = {variant: {r["query_id"]: r["recall@5"] for r in details
-                      if r["method"] == name and r["variant"] == variant}
-                      for variant in ["native_hindi", "itrans_romanised"]}
-        paired[name] = grouped_interval([(id_, by_variant["itrans_romanised"][id_] -
-            by_variant["native_hindi"][id_]) for id_ in selected])
-    report = {"dataset": "MIRACL Hindi dev", "queries": len(queries),
-              "original_queries": len(selected), "candidate_documents": len(ids),
-              "candidate_protocol": "Union of all judged Hindi dev positives and negatives",
-              "topics_revision": TOPICS_REVISION, "corpus_revision": CORPUS_REVISION,
-              "content_hash": content_hash, "query_ids": selected, "seed": 42,
-              "methods": results, "paired_roman_minus_native_recall": paired,
-              "created_at_unix": time.time(), "models": MODEL_CONFIG,
-              "limitations": ["Sampled qrels-derived pool, not official full-corpus MIRACL scores",
-                "Romanisation is deterministic ITRANS, not human-written Hinglish",
-                "No manual verification of transformed queries",
-                "E5 was trained on MIRACL training data; other model contamination is unknown",
-                "Inputs truncated to 256 tokens; run does not test long-context capability"],
-              "sources": ["https://huggingface.co/datasets/miracl/miracl",
-                          "https://huggingface.co/datasets/miracl/miracl-corpus"],
-              "license_note": "Hub cards label Apache-2.0; Wikipedia-derived passage attribution"
-                              " and underlying terms remain relevant. Raw data stays in ignored cache."}
+        by_variant = {
+            variant: {
+                r["query_id"]: r["recall@5"]
+                for r in details
+                if r["method"] == name and r["variant"] == variant
+            }
+            for variant in ["native_hindi", "itrans_romanised"]
+        }
+        paired[name] = grouped_interval(
+            [
+                (id_, by_variant["itrans_romanised"][id_] - by_variant["native_hindi"][id_])
+                for id_ in selected
+            ]
+        )
+    report = {
+        "dataset": "MIRACL Hindi dev",
+        "queries": len(queries),
+        "original_queries": len(selected),
+        "candidate_documents": len(ids),
+        "candidate_protocol": "Union of all judged Hindi dev positives and negatives",
+        "topics_revision": TOPICS_REVISION,
+        "corpus_revision": CORPUS_REVISION,
+        "content_hash": content_hash,
+        "query_ids": selected,
+        "seed": 42,
+        "methods": results,
+        "paired_roman_minus_native_recall": paired,
+        "created_at_unix": time.time(),
+        "models": MODEL_CONFIG,
+        "limitations": [
+            "Sampled qrels-derived pool, not official full-corpus MIRACL scores",
+            "Romanisation is deterministic ITRANS, not human-written Hinglish",
+            "No manual verification of transformed queries",
+            "E5 was trained on MIRACL training data; other model contamination is unknown",
+            "Inputs truncated to 256 tokens; run does not test long-context capability",
+        ],
+        "sources": [
+            "https://huggingface.co/datasets/miracl/miracl",
+            "https://huggingface.co/datasets/miracl/miracl-corpus",
+        ],
+        "license_note": "Hub cards label Apache-2.0; Wikipedia-derived passage attribution"
+        " and underlying terms remain relevant. Raw data stays in ignored cache.",
+    }
     output = ROOT / "artifacts/reports"
     (output / "external.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (output / "external-per-query.jsonl").write_text(
-        "\n".join(json.dumps(row) for row in details) + "\n", encoding="utf-8")
+        "\n".join(json.dumps(row) for row in details) + "\n", encoding="utf-8"
+    )
     return report

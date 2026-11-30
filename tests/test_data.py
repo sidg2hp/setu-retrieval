@@ -8,7 +8,13 @@ def test_authored_corpus_has_five_variants_and_known_relevance():
     validate_dataset(data)
     assert len(data.documents) == 160
     assert len(data.queries) == 800
-    assert {q.variant for q in data.queries} == {"english", "hindi", "romanised", "hinglish", "noisy"}
+    assert {q.variant for q in data.queries} == {
+        "english",
+        "hindi",
+        "romanised",
+        "hinglish",
+        "noisy",
+    }
     assert all(q.review_status == "agent_authored" for q in data.queries)
 
 

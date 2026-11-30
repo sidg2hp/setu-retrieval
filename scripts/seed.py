@@ -1,4 +1,5 @@
 """Ingest only verified corpus-bound artifacts; never activate an incomplete index."""
+
 import json
 
 from setu.artifacts import load_index
@@ -13,9 +14,15 @@ store = Store(make_engine())
 store.ingest(data)
 for name in ["e5", "nandi"]:
     config = MODEL_CONFIG[name]
-    vectors, metadata = load_index(ROOT / f"artifacts/indexes/{name}-documents", {
-        "corpus_hash": data.corpus_hash, "revision": config["revision"],
-        "dimension": config["dimension"], "ids": [d.id for d in data.documents]})
+    vectors, metadata = load_index(
+        ROOT / f"artifacts/indexes/{name}-documents",
+        {
+            "corpus_hash": data.corpus_hash,
+            "revision": config["revision"],
+            "dimension": config["dimension"],
+            "ids": [d.id for d in data.documents],
+        },
+    )
     dimension = 128 if name == "nandi" else 384
     if name == "nandi":
         vectors = truncate_normalize(vectors, dimension)

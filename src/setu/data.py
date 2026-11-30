@@ -18,18 +18,25 @@ class Dataset(BaseModel):
     @property
     def corpus_hash(self) -> str:
         payload = [d.model_dump() for d in sorted(self.documents, key=lambda x: x.id)]
-        return hashlib.sha256(json.dumps(payload, sort_keys=True,
-                                        ensure_ascii=False).encode()).hexdigest()
+        return hashlib.sha256(
+            json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
+        ).hexdigest()
 
 
 def load_dataset(path: Path | None = None) -> Dataset:
     path = path or ROOT / "data"
-    documents = [Document.model_validate_json(line) for line in
-                 (path / "documents.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    documents = [
+        Document.model_validate_json(line)
+        for line in (path / "documents.jsonl").read_text(encoding="utf-8").splitlines()
+        if line
+    ]
     queries = []
     for file in sorted(path.glob("queries-*.jsonl")):
-        queries.extend(Query.model_validate_json(line) for line in
-                       file.read_text(encoding="utf-8").splitlines() if line)
+        queries.extend(
+            Query.model_validate_json(line)
+            for line in file.read_text(encoding="utf-8").splitlines()
+            if line
+        )
     return Dataset(documents=documents, queries=queries)
 
 

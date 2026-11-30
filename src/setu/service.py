@@ -1,4 +1,5 @@
 """Live search orchestration. Inference is serialized and model swaps are explicit."""
+
 import os
 import threading
 import time
@@ -33,8 +34,11 @@ class SearchService:
             available += ["e5", "hybrid", "normalized"]
         if "nandi" in active:
             available += ["nandi"]
-        return {"available": available, "active_indexes": active,
-                "processing_mode": os.environ.get("SETU_PROCESSING_MODE", "local")}
+        return {
+            "available": available,
+            "active_indexes": active,
+            "processing_mode": os.environ.get("SETU_PROCESSING_MODE", "local"),
+        }
 
     def search(self, request: SearchRequest, request_id: str | None = None):
         if not self.lock.acquire(blocking=False):
@@ -50,7 +54,9 @@ class SearchService:
             corpus = version["corpus_id"]
             docs = self.store.documents(corpus)
             if corpus not in self.lexical:
-                self.lexical[corpus] = LexicalIndex([d["body"] for d in docs], [d["id"] for d in docs])
+                self.lexical[corpus] = LexicalIndex(
+                    [d["body"] for d in docs], [d["id"] for d in docs]
+                )
             lexical = self.lexical[corpus]
             if request.method == "bm25":
                 ranking = lexical.search(request.query, request.top_k)
@@ -65,23 +71,43 @@ class SearchService:
                         self.encoder = None
                     device = os.environ.get("SETU_DEVICE", "auto")
                     self.encoder = Encoder(name, None if device == "auto" else device)
-                text = normalize_query(request.query) if request.method == "normalized" else request.query
+                text = (
+                    normalize_query(request.query)
+                    if request.method == "normalized"
+                    else request.query
+                )
                 vector = self.encoder.encode([text], "query")
                 if name == "nandi":
                     vector = truncate_normalize(vector, version["dimension"])
-                ranking = self.store.dense_search(version["model_id"], corpus, vector[0].tolist(),
-                                                  20 if request.method == "hybrid" else request.top_k)
+                ranking = self.store.dense_search(
+                    version["model_id"],
+                    corpus,
+                    vector[0].tolist(),
+                    20 if request.method == "hybrid" else request.top_k,
+                )
                 if request.method == "hybrid":
                     ranking = fuse_rankings([lexical.search(text, 20), ranking], request.top_k)
                 model_version = version["model_id"]
             by_id = {d["id"]: d for d in docs}
-            hits = [Hit(**{key: by_id[id_][key] for key in
-                           ["id", "title", "body", "domain", "source_label"]},
-                        score=score, rank=rank) for rank, (id_, score) in enumerate(ranking, 1)]
-            return SearchResponse(hits=hits, method=request.method,
+            hits = [
+                Hit(
+                    **{
+                        key: by_id[id_][key]
+                        for key in ["id", "title", "body", "domain", "source_label"]
+                    },
+                    score=score,
+                    rank=rank,
+                )
+                for rank, (id_, score) in enumerate(ranking, 1)
+            ]
+            return SearchResponse(
+                hits=hits,
+                method=request.method,
                 elapsed_ms=(time.perf_counter() - started) * 1000,
-                corpus_version=corpus, model_version=model_version,
+                corpus_version=corpus,
+                model_version=model_version,
                 request_id=request_id or uuid.uuid4().hex,
-                processing_mode=methods["processing_mode"])
+                processing_mode=methods["processing_mode"],
+            )
         finally:
             self.lock.release()

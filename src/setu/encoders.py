@@ -13,8 +13,11 @@ MODEL_CONFIG = json.loads((ROOT / "configs/models.json").read_text(encoding="utf
 def model_config(name: str) -> dict:
     if name == "adapted":
         path = ROOT / "artifacts/models/e5-adapter/adapter_model.safetensors"
-        return {**MODEL_CONFIG["e5"], "max_length": 128,
-                "adapter_hash": hashlib.sha256(path.read_bytes()).hexdigest()}
+        return {
+            **MODEL_CONFIG["e5"],
+            "max_length": 128,
+            "adapter_hash": hashlib.sha256(path.read_bytes()).hexdigest(),
+        }
     if name not in MODEL_CONFIG:
         raise ValueError("Unknown encoder")
     return MODEL_CONFIG[name]
@@ -50,17 +53,24 @@ class Encoder:
         self.name = name
         self.config = model_config(name)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        common = {"revision": self.config["revision"],
-                  "trust_remote_code": self.config["custom_code"]}
+        common = {
+            "revision": self.config["revision"],
+            "trust_remote_code": self.config["custom_code"],
+        }
         self.tokenizer = AutoTokenizer.from_pretrained(self.config["id"], **common)
-        self.model = AutoModel.from_pretrained(
-            self.config["id"], dtype=torch.float32, attn_implementation="sdpa", **common
-        ).to(self.device).eval()
+        self.model = (
+            AutoModel.from_pretrained(
+                self.config["id"], dtype=torch.float32, attn_implementation="sdpa", **common
+            )
+            .to(self.device)
+            .eval()
+        )
         if name == "adapted":
             from peft import PeftModel
 
             self.model = PeftModel.from_pretrained(
-                self.model, ROOT / "artifacts/models/e5-adapter").eval()
+                self.model, ROOT / "artifacts/models/e5-adapter"
+            ).eval()
 
     def encode(self, texts: list[str], kind: str, batch_size: int = 8) -> np.ndarray:
         import torch
@@ -70,10 +80,14 @@ class Encoder:
             return np.empty((0, self.config["dimension"]), dtype=np.float32)
         result = []
         for start in range(0, len(texts), batch_size):
-            prepared = retrieval_texts(texts[start:start + batch_size], self.name, kind)
-            inputs = self.tokenizer(prepared, padding=True, truncation=True,
-                                    max_length=self.config["max_length"],
-                                    return_tensors="pt").to(self.device)
+            prepared = retrieval_texts(texts[start : start + batch_size], self.name, kind)
+            inputs = self.tokenizer(
+                prepared,
+                padding=True,
+                truncation=True,
+                max_length=self.config["max_length"],
+                return_tensors="pt",
+            ).to(self.device)
             with torch.inference_mode():
                 hidden = self.model(**inputs).last_hidden_state
                 mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)

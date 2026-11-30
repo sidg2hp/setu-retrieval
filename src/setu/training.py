@@ -1,9 +1,9 @@
 """Small explicit-negative adaptation experiment, restricted to training families."""
+
 import hashlib
 import json
 import random
 import time
-from pathlib import Path
 
 import numpy as np
 
@@ -24,12 +24,19 @@ def mine_triples(data: Dataset, doc_vectors: np.ndarray, query_vectors: np.ndarr
         ranking = dense_rank(query_vectors[i], vectors, ids, len(ids))
         negatives = [id_ for id_, _ in ranking if id_ not in query.relevant_ids][:2]
         if len(negatives) == 2:
-            triples.append({"query_id": query.id, "query": query.text, "variant": query.variant,
-                            "positive_ids": query.relevant_ids, "negative_ids": negatives})
+            triples.append(
+                {
+                    "query_id": query.id,
+                    "query": query.text,
+                    "variant": query.variant,
+                    "positive_ids": query.relevant_ids,
+                    "negative_ids": negatives,
+                }
+            )
     return triples
 
 
-def contrastive_loss(query, positive, negatives, temperature: float = .05):
+def contrastive_loss(query, positive, negatives, temperature: float = 0.05):
     import torch
     import torch.nn.functional as F
 
@@ -40,7 +47,9 @@ def contrastive_loss(query, positive, negatives, temperature: float = .05):
     positive_score = (query * positive).sum(-1, keepdim=True)
     negative_score = torch.einsum("bd,bnd->bn", query, negatives)
     logits = torch.cat([positive_score, negative_score], dim=1) / temperature
-    return F.cross_entropy(logits, torch.zeros(query.shape[0], device=query.device, dtype=torch.long))
+    return F.cross_entropy(
+        logits, torch.zeros(query.shape[0], device=query.device, dtype=torch.long)
+    )
 
 
 def run_training(max_steps: int = 40, resume: bool = False) -> dict:
@@ -60,12 +69,19 @@ def run_training(max_steps: int = 40, resume: bool = False) -> dict:
     encoder = Encoder("e5")
     encoder.config = {**encoder.config, "max_length": 128}
     # Inspect rather than assume architecture-specific module names.
-    targets = sorted({name.split(".")[-1] for name, _ in encoder.model.named_modules()
-                      if name.split(".")[-1] in {"query", "value", "q_proj", "v_proj"}})
+    targets = sorted(
+        {
+            name.split(".")[-1]
+            for name, _ in encoder.model.named_modules()
+            if name.split(".")[-1] in {"query", "value", "q_proj", "v_proj"}
+        }
+    )
     if not targets:
         raise ValueError("No verified attention projections for adapter")
-    model = get_peft_model(encoder.model, LoraConfig(r=8, lora_alpha=16,
-                          target_modules=targets, lora_dropout=.05, bias="none"))
+    model = get_peft_model(
+        encoder.model,
+        LoraConfig(r=8, lora_alpha=16, target_modules=targets, lora_dropout=0.05, bias="none"),
+    )
     model.train()
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=2e-4)
     checkpoint = ROOT / "artifacts/models/e5-adapter"
@@ -87,13 +103,20 @@ def run_training(max_steps: int = 40, resume: bool = False) -> dict:
     log = []
     scaler = torch.amp.GradScaler("cuda", enabled=encoder.device == "cuda")
     # Cycling variants balances scripts even for a short run.
-    by_variant = {variant: [t for t in triples if t["variant"] == variant]
-                  for variant in ["english", "hindi", "romanised", "hinglish", "noisy"]}
+    by_variant = {
+        variant: [t for t in triples if t["variant"] == variant]
+        for variant in ["english", "hindi", "romanised", "hinglish", "noisy"]
+    }
     variants = list(by_variant)
 
     def pooled(texts, kind):
-        inputs = encoder.tokenizer(retrieval_texts(texts, "e5", kind), padding=True,
-            truncation=True, max_length=128, return_tensors="pt").to(encoder.device)
+        inputs = encoder.tokenizer(
+            retrieval_texts(texts, "e5", kind),
+            padding=True,
+            truncation=True,
+            max_length=128,
+            return_tensors="pt",
+        ).to(encoder.device)
         hidden = model(**inputs).last_hidden_state
         mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)
         return F.normalize(((hidden * mask).sum(1) / mask.sum(1).clamp(min=1)).float(), dim=-1)
@@ -102,21 +125,27 @@ def run_training(max_steps: int = 40, resume: bool = False) -> dict:
         if time.perf_counter() - started > 90 * 60:
             break
         optimizer.zero_grad(set_to_none=True)
-        total_loss = 0.
+        total_loss = 0.0
         for micro in range(4):
-            examples = [random.choice(by_variant[variants[(step * 8 + micro * 2 + j) % 5]])
-                        for j in range(2)]
-            with torch.autocast(device_type="cuda", dtype=torch.float16,
-                                enabled=encoder.device == "cuda"):
+            examples = [
+                random.choice(by_variant[variants[(step * 8 + micro * 2 + j) % 5]])
+                for j in range(2)
+            ]
+            with torch.autocast(
+                device_type="cuda", dtype=torch.float16, enabled=encoder.device == "cuda"
+            ):
                 query = pooled([e["query"] for e in examples], "query")
-                passages = [docs[id_] for e in examples for id_ in
-                            [e["positive_ids"][0], *e["negative_ids"]]]
+                passages = [
+                    docs[id_]
+                    for e in examples
+                    for id_ in [e["positive_ids"][0], *e["negative_ids"]]
+                ]
                 values = pooled(passages, "document").reshape(2, 3, -1)
                 loss = contrastive_loss(query, values[:, 0], values[:, 1:]) / 4
             scaler.scale(loss).backward()
             total_loss += loss.item()
         scaler.unscale_(optimizer)
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(optimizer)
         scaler.update()
         log.append({"step": step + 1, "loss": total_loss})
@@ -126,19 +155,42 @@ def run_training(max_steps: int = 40, resume: bool = False) -> dict:
     from peft import get_peft_model_state_dict
 
     completed_step = log[-1]["step"] if log else start_step
-    torch.save({"adapter": get_peft_model_state_dict(model), "optimizer": optimizer.state_dict(),
-                "step": completed_step, "corpus_hash": data.corpus_hash,
-                "torch_rng": torch.get_rng_state(), "python_rng": random.getstate()}, state_file)
-    adapter_hash = hashlib.sha256((checkpoint / "adapter_model.safetensors").read_bytes()).hexdigest()
-    report = {"status": "completed", "base_model": encoder.config,
-              "corpus_hash": data.corpus_hash, "seed": 42, "optimizer_steps": completed_step,
-              "microbatch": 2, "accumulation": 4, "explicit_negatives": 2,
-              "target_modules": targets, "adapter_sha256": adapter_hash,
-              "max_length": 128, "elapsed_s": time.perf_counter() - started,
-              "training_queries": len(triples), "log": log,
-              "peak_allocated_mb": torch.cuda.max_memory_allocated() / 2**20
-              if torch.cuda.is_available() else None,
-              "limitation": "One short seed on synthetic training queries; not a general model"}
-    (ROOT / "artifacts/reports/training.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    torch.save(
+        {
+            "adapter": get_peft_model_state_dict(model),
+            "optimizer": optimizer.state_dict(),
+            "step": completed_step,
+            "corpus_hash": data.corpus_hash,
+            "torch_rng": torch.get_rng_state(),
+            "python_rng": random.getstate(),
+        },
+        state_file,
+    )
+    adapter_hash = hashlib.sha256(
+        (checkpoint / "adapter_model.safetensors").read_bytes()
+    ).hexdigest()
+    report = {
+        "status": "completed",
+        "base_model": encoder.config,
+        "corpus_hash": data.corpus_hash,
+        "seed": 42,
+        "optimizer_steps": completed_step,
+        "microbatch": 2,
+        "accumulation": 4,
+        "explicit_negatives": 2,
+        "target_modules": targets,
+        "adapter_sha256": adapter_hash,
+        "max_length": 128,
+        "elapsed_s": time.perf_counter() - started,
+        "training_queries": len(triples),
+        "log": log,
+        "peak_allocated_mb": torch.cuda.max_memory_allocated() / 2**20
+        if torch.cuda.is_available()
+        else None,
+        "limitation": "One short seed on synthetic training queries; not a general model",
+    }
+    (ROOT / "artifacts/reports/training.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
     encoder.close()
     return report

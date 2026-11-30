@@ -1,4 +1,5 @@
 """Explicit human review import: never auto-certify generated examples."""
+
 import csv
 from pathlib import Path
 
@@ -7,12 +8,21 @@ from setu.schemas import Query
 
 def export_review(queries: list[Query], file: Path) -> None:
     with file.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["id", "text", "variant", "relevant_ids",
-                                                    "human_confirmed", "notes"])
+        writer = csv.DictWriter(
+            stream, fieldnames=["id", "text", "variant", "relevant_ids", "human_confirmed", "notes"]
+        )
         writer.writeheader()
-        writer.writerows({"id": q.id, "text": q.text, "variant": q.variant,
-                          "relevant_ids": ";".join(q.relevant_ids), "human_confirmed": "",
-                          "notes": ""} for q in queries)
+        writer.writerows(
+            {
+                "id": q.id,
+                "text": q.text,
+                "variant": q.variant,
+                "relevant_ids": ";".join(q.relevant_ids),
+                "human_confirmed": "",
+                "notes": "",
+            }
+            for q in queries
+        )
 
 
 def import_review(queries: list[Query], file: Path) -> list[Query]:

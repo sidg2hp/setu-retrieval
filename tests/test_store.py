@@ -47,20 +47,20 @@ def test_database_cosine_ranking_and_dimension_validation(store):
     data = load_dataset()
     store.ingest(data)
     store.add_model("fixture", "fixture", "abc", 2)
-    vectors = np.tile([0., 1.], (160, 1)).astype(np.float32)
-    vectors[0] = [1., 0.]
-    store.ingest_embeddings("fixture", data.corpus_hash,
-                            [d.id for d in data.documents], vectors)
+    vectors = np.tile([0.0, 1.0], (160, 1)).astype(np.float32)
+    vectors[0] = [1.0, 0.0]
+    store.ingest_embeddings("fixture", data.corpus_hash, [d.id for d in data.documents], vectors)
     store.activate("fixture", data.corpus_hash)
-    hits = store.dense_search("fixture", data.corpus_hash, [1., 0.], 1)
+    hits = store.dense_search("fixture", data.corpus_hash, [1.0, 0.0], 1)
     assert hits[0][0] == data.documents[0].id
     with pytest.raises(ValueError, match="dimension"):
-        store.dense_search("fixture", data.corpus_hash, [1., 0., 0.], 1)
+        store.dense_search("fixture", data.corpus_hash, [1.0, 0.0, 0.0], 1)
 
 
 def test_database_itself_rejects_missing_embedding(store):
     from sqlalchemy import insert
     from sqlalchemy.exc import IntegrityError
+
     from setu.db import EmbeddingRow
 
     data = load_dataset()
@@ -68,6 +68,12 @@ def test_database_itself_rejects_missing_embedding(store):
     store.add_model("fixture", "fixture", "abc", 2)
     with pytest.raises(IntegrityError):
         with store.engine.begin() as connection:
-            connection.execute(insert(EmbeddingRow).values(
-                document_id=data.documents[0].id, corpus_id=data.corpus_hash,
-                model_id="fixture", dimension=2, embedding=None))
+            connection.execute(
+                insert(EmbeddingRow).values(
+                    document_id=data.documents[0].id,
+                    corpus_id=data.corpus_hash,
+                    model_id="fixture",
+                    dimension=2,
+                    embedding=None,
+                )
+            )

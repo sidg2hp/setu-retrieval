@@ -1,4 +1,5 @@
 """Read-only public API with bounded requests and redacted failure responses."""
+
 import json
 import logging
 import time
@@ -31,20 +32,30 @@ def create_app(store=None):
         except Exception:
             # No exception text or raw query in routine logs.
             logger.error("request_failed id=%s category=dependency", request.state.request_id)
-            response = JSONResponse(status_code=503, content={
-                "detail": "Search dependency unavailable. Check readiness and try again.",
-                "request_id": request.state.request_id})
+            response = JSONResponse(
+                status_code=503,
+                content={
+                    "detail": "Search dependency unavailable. Check readiness and try again.",
+                    "request_id": request.state.request_id,
+                },
+            )
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Cache-Control"] = "no-store"
-        logger.info("request id=%s status=%s duration_ms=%.2f", request.state.request_id,
-                    response.status_code, (time.perf_counter() - started) * 1000)
+        logger.info(
+            "request id=%s status=%s duration_ms=%.2f",
+            request.state.request_id,
+            response.status_code,
+            (time.perf_counter() - started) * 1000,
+        )
         return response
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
-        return JSONResponse(status_code=422, content={"detail": "Invalid request",
-                             "request_id": request.state.request_id})
+        return JSONResponse(
+            status_code=422,
+            content={"detail": "Invalid request", "request_id": request.state.request_id},
+        )
 
     @app.get("/health/live")
     def live():
@@ -61,9 +72,16 @@ def create_app(store=None):
     def methods():
         return app.state.service.methods()
 
-    @app.post("/api/v1/search", response_model=SearchResponse,
-              openapi_extra={"requestBody": {"required": True, "content": {
-                  "application/json": {"schema": SearchRequest.model_json_schema()}}}})
+    @app.post(
+        "/api/v1/search",
+        response_model=SearchResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": SearchRequest.model_json_schema()}},
+            }
+        },
+    )
     async def search(request: Request):
         body = bytearray()
         async for chunk in request.stream():
@@ -77,11 +95,13 @@ def create_app(store=None):
         from starlette.concurrency import run_in_threadpool
 
         try:
-            return await run_in_threadpool(app.state.service.search, query,
-                                           request.state.request_id)
+            return await run_in_threadpool(
+                app.state.service.search, query, request.state.request_id
+            )
         except BusyError:
-            raise HTTPException(429, "Search is busy. Try again shortly.",
-                                headers={"Retry-After": "1"}) from None
+            raise HTTPException(
+                429, "Search is busy. Try again shortly.", headers={"Retry-After": "1"}
+            ) from None
         except UnavailableError as exc:
             raise HTTPException(503, str(exc)) from None
 

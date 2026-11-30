@@ -1,9 +1,20 @@
 """Relational version boundaries and pgvector dimension integrity."""
+
 import os
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import (JSON, Boolean, CheckConstraint, ForeignKey, ForeignKeyConstraint,
-                        Integer, String, Text, UniqueConstraint, create_engine)
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    create_engine,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -45,7 +56,9 @@ class EmbeddingRow(Base):
     embedding = mapped_column(Vector(), nullable=False)
     __table_args__ = (
         ForeignKeyConstraint(["document_id", "corpus_id"], ["documents.id", "documents.corpus_id"]),
-        ForeignKeyConstraint(["model_id", "dimension"], ["model_versions.id", "model_versions.dimension"]),
+        ForeignKeyConstraint(
+            ["model_id", "dimension"], ["model_versions.id", "model_versions.dimension"]
+        ),
         CheckConstraint("vector_dims(embedding) = dimension"),
     )
 
@@ -65,7 +78,13 @@ class EvaluationRow(Base):
 
 
 def make_engine(url: str | None = None):
-    return create_engine(url or os.environ.get("SETU_DATABASE_URL",
-        "postgresql+psycopg://setu:setu_local_only@127.0.0.1:55432/setu"),
-        pool_pre_ping=True, pool_size=5, max_overflow=0,
-        connect_args={"connect_timeout": 5})
+    return create_engine(
+        url
+        or os.environ.get(
+            "SETU_DATABASE_URL", "postgresql+psycopg://setu:setu_local_only@127.0.0.1:55432/setu"
+        ),
+        pool_pre_ping=True,
+        pool_size=5,
+        max_overflow=0,
+        connect_args={"connect_timeout": 5},
+    )
