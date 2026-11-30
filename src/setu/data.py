@@ -4,9 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+import regex
 from pydantic import BaseModel
 
 from setu.encoders import ROOT
+from setu.normalization import normalize_query
 from setu.schemas import Document, Query
 from setu.splits import validate_splits
 
@@ -47,9 +49,16 @@ def validate_dataset(dataset: Dataset) -> None:
     if len({q.id for q in dataset.queries}) != len(dataset.queries):
         raise ValueError("Duplicate query IDs")
     rows = []
+    families = []
+    canonical_queries = []
     for query in dataset.queries:
         if not query.text.strip():
             raise ValueError("Blank query")
+        families.append((query.family_id, query.split))
+        canonical = " ".join(
+            regex.findall(r"[\p{L}\p{M}\p{N}]+", normalize_query(query.text).casefold())
+        )
+        canonical_queries.append((canonical, query.split))
         for doc_id in query.relevant_ids:
             if doc_id not in docs:
                 raise ValueError(f"Unknown relevant document {doc_id}")
@@ -57,3 +66,5 @@ def validate_dataset(dataset: Dataset) -> None:
                 raise ValueError("Relevance belongs to another policy family")
             rows.append((docs[doc_id].template_group or docs[doc_id].family_id, query.split))
     validate_splits(rows)
+    validate_splits(families)
+    validate_splits(canonical_queries)

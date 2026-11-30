@@ -1,5 +1,6 @@
 """Reproduce from a local Git clone and a newly created isolated database."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -36,11 +37,15 @@ environment = {
 commands = [
     [sys.executable, "-m", "setu.cli", "validate-data"],
     [sys.executable, "-m", "alembic", "upgrade", "head"],
-    [sys.executable, "-m", "setu.cli", "benchmark", "--split", "dev"],
+    [sys.executable, "-m", "setu.cli", "prepare"],
     [sys.executable, "-m", "setu.cli", "seed"],
     [sys.executable, "-m", "pytest", "-q"],
 ]
 results = []
+published_before = {
+    str(path.relative_to(checkout)): hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in (checkout / "artifacts/reports").glob("*.json*")
+}
 try:
     for command in commands:
         result = subprocess.run(
@@ -87,8 +92,14 @@ finally:
         connection.execute(
             sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database))
         )
+published_after = {
+    str(path.relative_to(checkout)): hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in (checkout / "artifacts/reports").glob("*.json*")
+}
+assert published_before == published_after, "Normal setup overwrote published research evidence"
 report = {
     "status": "passed",
+    "published_reports_unchanged": True,
     "git_sha": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=checkout, text=True
     ).strip(),

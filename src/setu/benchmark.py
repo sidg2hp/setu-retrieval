@@ -11,7 +11,8 @@ import numpy as np
 from setu.artifacts import load_index, save_index
 from setu.data import Dataset, load_dataset, validate_dataset
 from setu.dimensions import truncate_normalize
-from setu.encoders import MODEL_CONFIG, ROOT, Encoder, model_config
+from setu.encoders import MODEL_CONFIG, ROOT, Encoder
+from setu.ingestion import document_index_contract, prepared_text_hash
 from setu.metrics import score_ranking
 from setu.normalization import normalize_query
 from setu.retrieval import LexicalIndex, dense_rank, fuse_rankings
@@ -78,16 +79,7 @@ def select_method(summaries: dict[str, dict]) -> str:
 
 
 def cached_embeddings(data: Dataset, model: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    config = model_config(model)
-    common = {
-        "model": model,
-        "revision": config["revision"],
-        "corpus_hash": data.corpus_hash,
-        "dimension": config["dimension"],
-        "normalization": "l2",
-        "max_length": config["max_length"],
-        "adapter_hash": config.get("adapter_hash", ""),
-    }
+    common = document_index_contract(data, model)
     query_hash = hashlib.sha256(
         json.dumps([q.model_dump() for q in data.queries], sort_keys=True).encode()
     ).hexdigest()
@@ -105,7 +97,12 @@ def cached_embeddings(data: Dataset, model: str) -> tuple[np.ndarray, np.ndarray
     outputs = []
     try:
         for label, texts, ids, kind in requests:
-            metadata = {**common, "ids": ids, "query_hash": query_hash if kind == "query" else ""}
+            metadata = {
+                **common,
+                "ids": ids,
+                "query_hash": query_hash if kind == "query" else "",
+                "prepared_text_hash": prepared_text_hash(texts, model, kind),
+            }
             path = INDEXES / f"{model}-{label}"
             try:
                 vectors, _ = load_index(path, metadata)

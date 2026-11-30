@@ -42,7 +42,7 @@ uv sync --locked --extra dev
 docker compose up -d db
 uv run alembic upgrade head
 uv run setu validate-data
-uv run setu benchmark --split dev
+uv run setu prepare
 uv run setu seed
 uv run setu serve
 ```
@@ -71,7 +71,7 @@ uv run python scripts/failure_analysis.py
 uv run setu seed
 ```
 
-Freeze development selection before opening the final test. Do not tune against the published test results. A new research iteration needs a fresh held-out set. External evaluation downloads roughly 100 MB compressed corpus data and keeps it in an ignored cache.
+The normal `prepare` setup only builds serving indexes and preserves published reports and selection. Explicit benchmark commands above intentionally regenerate research outputs; commit or copy historical evidence before starting a new experiment. Freeze development selection before opening the final test. Do not tune against the published test results. A new research iteration needs a fresh held-out set. External evaluation downloads roughly 100 MB compressed corpus data and keeps it in an ignored cache.
 
 ## Verify
 

@@ -41,7 +41,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } finally { clearTimeout(timeout); }
 }
 
-export function search(query: string, method: Method) {
+export function search(query: string, method: Method, corpus_version?: string) {
   return request<SearchResponse>('/api/v1/search', { method: 'POST',
-    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, method, top_k: 5 }) });
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, method, top_k: 5, corpus_version }) });
 }

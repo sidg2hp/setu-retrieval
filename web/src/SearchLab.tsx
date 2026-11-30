@@ -44,7 +44,9 @@ export default function SearchLab({ methods }: { methods: Methods | null }) {
       setResult(value); setSelected(value.hits[0] ?? null);
       if (compare && method !== 'bm25') {
         // Backend has one inference slot; comparisons intentionally run sequentially.
-        setComparison(await search(query, 'bm25'));
+        const baseline = await search(query, 'bm25', value.corpus_version);
+        if (baseline.corpus_version !== value.corpus_version) throw new Error('Comparison corpus mismatch. Retry after index activation.');
+        setComparison(baseline);
       }
     } catch (failure) { setError(failure instanceof Error ? failure.message : 'Search failed. Try again.'); }
     finally { setPending(false); }

@@ -12,11 +12,11 @@ The image uses a separately exported CPU runtime list derived from uv.lock. CUDA
 2. Run `uv sync --locked --extra dev` from the repository.
 3. Start `docker compose up -d db` and wait for database health.
 4. Apply `uv run alembic upgrade head`.
-5. Run `uv run setu benchmark --split dev` to produce real corpus-bound indexes. First setup downloads model weights.
+5. Run `uv run setu prepare` to produce real corpus-bound serving indexes without overwriting published reports or selection. First setup downloads model weights.
 6. Run `uv run setu seed` to ingest documents, full E5 embeddings, Nandi-128 embeddings and existing reports. It rejects missing or mismatched artifacts.
 7. Run `uv run setu serve`; in a second terminal run `npm ci` and `npm run dev` in `web`.
 
-The static demo reports are committed historical artifacts. A fresh development benchmark may not include an adapter until it has been reproduced. The live index remains independently bound to the actual corpus/model revisions.
+The static demo reports are committed historical artifacts. Normal setup preserves them. An explicitly requested new development benchmark overwrites research outputs and may not include an adapter until it has been reproduced; preserve prior evidence first. The live index is bound to model identity, adapter hash, preprocessing/prompt hash, normalization, input length, dimension and corpus revision.
 
 ## CPU container deployment
 

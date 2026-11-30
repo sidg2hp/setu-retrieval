@@ -23,3 +23,12 @@ def test_unknown_relevance_and_cross_split_templates_are_rejected():
     changed = data.queries[0].model_copy(update={"relevant_ids": ["missing"]})
     with pytest.raises(ValueError, match="relevant"):
         validate_dataset(data.model_copy(update={"queries": [changed]}))
+
+
+def test_copying_training_query_into_different_test_template_is_rejected():
+    data = load_dataset()
+    train = next(q for q in data.queries if q.split == "train" and q.variant == "english")
+    test = next(q for q in data.queries if q.split == "test" and q.variant == "english")
+    changed = test.model_copy(update={"text": train.text.upper() + "!"})
+    with pytest.raises(ValueError, match="leakage"):
+        validate_dataset(data.model_copy(update={"queries": [train, changed]}))

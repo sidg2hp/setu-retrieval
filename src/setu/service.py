@@ -51,8 +51,12 @@ class SearchService:
             name = "nandi" if request.method == "nandi" else "e5"
             active = methods["active_indexes"]
             version = active.get(name) or next(iter(active.values()))
-            corpus = version["corpus_id"]
+            corpus = request.corpus_version or version["corpus_id"]
+            if request.method != "bm25" and corpus != version["corpus_id"]:
+                raise UnavailableError("Requested corpus differs from this method's active index.")
             docs = self.store.documents(corpus)
+            if not docs:
+                raise UnavailableError("Requested corpus has no searchable passages.")
             if corpus not in self.lexical:
                 self.lexical[corpus] = LexicalIndex(
                     [d["body"] for d in docs], [d["id"] for d in docs]

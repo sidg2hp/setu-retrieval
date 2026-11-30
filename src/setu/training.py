@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from setu.data import Dataset, load_dataset
+from setu.data import Dataset, load_dataset, validate_dataset
 from setu.encoders import ROOT, Encoder, retrieval_texts
 from setu.retrieval import dense_rank
 
@@ -63,6 +63,7 @@ def run_training(max_steps: int = 40, resume: bool = False) -> dict:
     np.random.seed(42)
     torch.manual_seed(42)
     data = load_dataset()
+    validate_dataset(data)
     doc_vectors, query_vectors, _ = cached_embeddings(data, "e5")
     triples = mine_triples(data, doc_vectors, query_vectors)
     docs = {d.id: d.body for d in data.documents}

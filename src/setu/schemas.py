@@ -48,6 +48,7 @@ class SearchRequest(StrictModel):
     query: str = Field(min_length=1, max_length=1000)
     method: Method = "hybrid"
     top_k: int = Field(default=5, ge=1, le=20, strict=True)
+    corpus_version: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
     @field_validator("query", mode="before")
     @classmethod

@@ -34,6 +34,18 @@ Ruling: CPU release uses a pinned export of the runtime graph, with official CPU
 Ruling: readiness checks metadata/database state, while model warm-up is explicit. The measured CPU first inference took 36.9 seconds including load/download; documentation does not promise immediate cold inference.
 Regression fixed: test schemas now use explicit SQLAlchemy schema translation. Search-path-only reflection had reused public application tables after seeding. Removed only test-created fixture model/index rows, kept the original application data, and verified the isolated tests pass.
 
+Final review: fresh reviewer on 29610fa found no critical issue and six important issues. All accepted; details and correction regressions are in docs/RELEASE_REVIEW.md. Correction suite: 48 tests passed with actual PostgreSQL integration. Final rebuild/reconstruction and GitHub CI follow.
+Final: fixed incomplete seed metadata contract — model/adapter/preprocessing/length mismatch regressions RED→GREEN.
+Final: fixed KB unit corruption — five mixed-script quantity/unit regressions RED→GREEN.
+Final: fixed cross-corpus BM25 comparison — actual PostgreSQL two-corpus regression RED→GREEN; frontend pins and checks corpus ID.
+Final: fixed cross-split copied-query acceptance — canonical duplicate regression RED→GREEN; family/template checks and pre-training validation added.
+Final: fixed setup overwriting published evidence — dedicated prepare path preserves report files; normal setup and reconstruction updated.
+Final: fixed stale normalization cache — intervention-change output regression RED→GREEN; cache hashes actual prepared strings and role.
+Final: minor (deferred): controlled summaries omit additional domain breakdown; script slices remain measured.
+Final: minor (deferred): full artifact/database storage overhead not measured; claims remain restricted to raw vector bytes.
+Final: Ruling: natural Hinglish generalization and human annotation quality remain outside verified claims — no new human evidence was supplied — cost if misread is overgeneralizing a mechanical/synthetic study.
+Final: Ruling: independent review remains read-only; author tests verify fixes and execution — no second reviewer approval is invented — cost is the normal limitation of author-verified corrections.
+
 ## Human review status
 
 No dataset has yet been human reviewed. Agent-authored examples must remain labelled provisional until reviewed. Final test is not used for method selection.

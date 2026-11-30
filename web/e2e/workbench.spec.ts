@@ -8,7 +8,9 @@ test('Hindi query returns real source passages and comparison', async ({ page })
   await expect(page.getByTestId('result-list').getByRole('button').first()).toBeVisible({ timeout: 90000 });
   await expect(page.getByTestId('source-panel')).toContainText('Tara');
   await page.getByRole('checkbox', { name: 'Compare with BM25' }).check();
+  const comparisonRequest = page.waitForRequest(request => request.url().endsWith('/api/v1/search') && request.postDataJSON()?.method === 'bm25');
   await page.getByRole('button', { name: 'Search passages', exact: true }).click();
+  expect((await comparisonRequest).postDataJSON().corpus_version).toMatch(/^[0-9a-f]{64}$/);
   await expect(page.getByRole('heading', { name: 'BM25 comparison' })).toBeVisible({ timeout: 90000 });
 });
 

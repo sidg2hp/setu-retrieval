@@ -81,3 +81,24 @@ def test_database_itself_rejects_missing_embedding(store):
                     embedding=None,
                 )
             )
+
+
+def test_bm25_comparison_uses_explicit_primary_corpus_after_partial_rollback(store):
+    from setu.schemas import SearchRequest
+    from setu.service import SearchService
+
+    original = load_dataset()
+    changed_docs = list(original.documents)
+    changed_docs[0] = changed_docs[0].model_copy(update={"body": "rollback-specific passage"})
+    changed = original.model_copy(update={"documents": changed_docs})
+    vectors = np.tile([1.0, 0.0], (160, 1)).astype(np.float32)
+    for name, data in [("e5", original), ("nandi", changed)]:
+        store.ingest(data)
+        store.add_model(name, name, "fixture", 2)
+        store.ingest_embeddings(name, data.corpus_hash, [d.id for d in data.documents], vectors)
+        store.activate(name, data.corpus_hash)
+    response = SearchService(store).search(
+        SearchRequest(query="rollback-specific", method="bm25", corpus_version=changed.corpus_hash)
+    )
+    assert response.corpus_version == changed.corpus_hash
+    assert response.hits[0].body == "rollback-specific passage"

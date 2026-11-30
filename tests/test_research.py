@@ -50,6 +50,14 @@ def test_normalization_preserves_negation_numbers_and_english_words():
     assert normalize_query("पैसा नहीं कटा 500") == "पैसा नहीं कटा 500"
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["512 KB से ज़्यादा नहीं", "512 kb से ज़्यादा नहीं", "५१२.५ kb से कम नहीं", "1,024 kB limit", "KB limit"],
+)
+def test_normalization_preserves_storage_units_in_numeric_context(text):
+    assert normalize_query(text) == text
+
+
 def test_dimension_truncation_renormalizes_and_rejects_bad_input():
     vectors = np.ones((2, 768), dtype=np.float32)
     small = truncate_normalize(vectors, 128)

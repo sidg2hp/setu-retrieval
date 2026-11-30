@@ -41,6 +41,14 @@ def review_export(output: Path = Path("data/review-test.csv")):
 
 
 @app.command()
+def prepare():
+    """Build serving indexes without changing published research evidence."""
+    from setu.ingestion import prepare_indexes
+
+    typer.echo(json.dumps(prepare_indexes()))
+
+
+@app.command()
 def benchmark(split: str = "dev"):
     """Run dev or test. Test requires an already frozen development selection."""
     from setu.benchmark import run_research
