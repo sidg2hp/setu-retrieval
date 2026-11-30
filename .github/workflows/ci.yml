@@ -1,0 +1,37 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: setu
+          POSTGRES_PASSWORD: setu_test_only
+          POSTGRES_DB: setu_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U setu -d setu_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      SETU_DATABASE_URL: postgresql+psycopg://setu:setu_test_only@localhost:5432/setu_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra dev
+      - run: uv run ruff check src tests
+      - run: uv run pytest -m 'not model'
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
