@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import time
 import uuid
 
@@ -11,6 +12,7 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from setu.db import make_engine
+from setu.encoders import ROOT
 from setu.schemas import SearchRequest, SearchResponse
 from setu.service import BusyError, SearchService, UnavailableError
 from setu.store import Store
@@ -116,6 +118,10 @@ def create_app(store=None):
             raise HTTPException(404, "Benchmark run not found")
         return payload
 
+    if os.environ.get("SETU_SERVE_WEB") == "1":
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True), name="workbench")
     return app
 
 
