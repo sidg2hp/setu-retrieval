@@ -11,7 +11,7 @@ import numpy as np
 from setu.artifacts import load_index, save_index
 from setu.data import Dataset, load_dataset, validate_dataset
 from setu.dimensions import truncate_normalize
-from setu.encoders import MODEL_CONFIG, ROOT, Encoder
+from setu.encoders import MODEL_CONFIG, ROOT, Encoder, model_config
 from setu.metrics import score_ranking
 from setu.normalization import normalize_query
 from setu.retrieval import LexicalIndex, dense_rank, fuse_rankings
@@ -57,10 +57,11 @@ def select_method(summaries: dict[str, dict]) -> str:
 
 
 def cached_embeddings(data: Dataset, model: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    config = MODEL_CONFIG[model]
+    config = model_config(model)
     common = {"model": model, "revision": config["revision"],
               "corpus_hash": data.corpus_hash, "dimension": config["dimension"],
-              "normalization": "l2", "max_length": config["max_length"]}
+              "normalization": "l2", "max_length": config["max_length"],
+              "adapter_hash": config.get("adapter_hash", "")}
     query_hash = hashlib.sha256(json.dumps([q.model_dump() for q in data.queries],
                                            sort_keys=True).encode()).hexdigest()
     requests = [
@@ -137,6 +138,10 @@ def run_research(split: str = "dev") -> dict:
     measure("hybrid", lambda q: fuse_rankings([
         lexical.search(q.text, 20),
         dense_rank(e5queries[query_positions[q.id]], e5docs, ids, 20)], 10), e5docs.nbytes)
+    if (ROOT / "artifacts/models/e5-adapter/adapter_model.safetensors").exists():
+        adapted_docs, adapted_queries, _ = cached_embeddings(data, "adapted")
+        measure("adapted", lambda q: dense_rank(adapted_queries[query_positions[q.id]],
+                adapted_docs, ids, 10), adapted_docs.nbytes)
     nandi_docs, nandi_queries, _ = cached_embeddings(data, "nandi")
     for dimension in [768, 512, 256, 128]:
         docs = truncate_normalize(nandi_docs, dimension)

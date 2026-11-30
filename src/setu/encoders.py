@@ -1,5 +1,6 @@
 """Pinned retrieval encoders with explicit prompts and attention-masked pooling."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,10 +10,20 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL_CONFIG = json.loads((ROOT / "configs/models.json").read_text(encoding="utf-8"))
 
 
+def model_config(name: str) -> dict:
+    if name == "adapted":
+        path = ROOT / "artifacts/models/e5-adapter/adapter_model.safetensors"
+        return {**MODEL_CONFIG["e5"], "max_length": 128,
+                "adapter_hash": hashlib.sha256(path.read_bytes()).hexdigest()}
+    if name not in MODEL_CONFIG:
+        raise ValueError("Unknown encoder")
+    return MODEL_CONFIG[name]
+
+
 def retrieval_texts(texts: list[str], model: str, kind: str) -> list[str]:
     if kind not in {"query", "document"}:
         raise ValueError("kind must be query or document")
-    if model == "e5":
+    if model in {"e5", "adapted"}:
         prefix = "query: " if kind == "query" else "passage: "
     elif model == "nandi":
         prefix = "task: search result | query: " if kind == "query" else "title: none | text: "
@@ -35,11 +46,9 @@ class Encoder:
         import torch
         from transformers import AutoModel, AutoTokenizer
 
-        if name not in MODEL_CONFIG:
-            raise ValueError("Unknown encoder")
         torch.set_num_threads(min(6, os.cpu_count() or 1))
         self.name = name
-        self.config = MODEL_CONFIG[name]
+        self.config = model_config(name)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         common = {"revision": self.config["revision"],
                   "trust_remote_code": self.config["custom_code"]}
@@ -47,6 +56,11 @@ class Encoder:
         self.model = AutoModel.from_pretrained(
             self.config["id"], dtype=torch.float32, attn_implementation="sdpa", **common
         ).to(self.device).eval()
+        if name == "adapted":
+            from peft import PeftModel
+
+            self.model = PeftModel.from_pretrained(
+                self.model, ROOT / "artifacts/models/e5-adapter").eval()
 
     def encode(self, texts: list[str], kind: str, batch_size: int = 8) -> np.ndarray:
         import torch
