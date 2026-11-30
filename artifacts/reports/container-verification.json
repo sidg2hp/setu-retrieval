@@ -1,0 +1,18 @@
+{
+  "image": "setu:local",
+  "gateway": "http://127.0.0.1:8080",
+  "status": "passed",
+  "device": "cpu",
+  "processing_mode": "hosted",
+  "source_id": "refund_time-tara",
+  "first_request_including_load_ms": 36918.803954000396,
+  "verification_wall_seconds": 37.198236600030214,
+  "checks": [
+    "static frontend",
+    "readiness",
+    "Hindi inference",
+    "PostgreSQL retrieval",
+    "same-origin gateway",
+    "content security policy"
+  ]
+}
