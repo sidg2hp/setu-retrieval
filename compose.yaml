@@ -15,6 +15,26 @@ services:
       interval: 5s
       timeout: 3s
       retries: 15
+  app:
+    profiles: ['app']
+    image: setu:local
+    build: .
+    environment:
+      SETU_DATABASE_URL: postgresql+psycopg://setu:${SETU_DB_PASSWORD:-setu_local_only}@db:5432/setu
+      SETU_PROCESSING_MODE: hosted
+      SETU_DEVICE: cpu
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - model_cache:/app/.cache
+  gateway:
+    profiles: ['app']
+    image: nginx:1.28-alpine
+    ports: ['127.0.0.1:8080:8080']
+    volumes: ['./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro']
+    depends_on: [app]
 volumes:
   pgdata:
     name: setu_pgdata
+  model_cache:
