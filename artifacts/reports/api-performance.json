@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "method": "nandi",
+  "dimension": 128,
+  "samples": 20,
+  "warm_p50_ms": 112.39899997599423,
+  "warm_p95_ms": 193.13769997097552,
+  "first_observed_service_ms": 242.12069995701313,
+  "concurrent_requests": 4,
+  "concurrent_status_codes": [
+    200,
+    429,
+    429,
+    429
+  ],
+  "timing_scope": "HTTP client through API, encoder, PostgreSQL and serialization",
+  "cold_start_measured": false,
+  "device": "RTX 3050 Laptop GPU",
+  "limitation": "Single-user local run; not a sustained production load test"
+}
