@@ -12,6 +12,23 @@ app = typer.Typer(no_args_is_help=True, help="Setu retrieval experiments and loc
 
 
 @app.command()
+def challenge_study(split: str, output: Path = ROOT / 'artifacts/reports/v02'):
+    """Run frozen AI-authored diagnostics; dev must precede test."""
+    from setu.challenge_study import run_challenge
+
+    typer.echo(json.dumps(run_challenge(split, output)))
+
+
+@app.command()
+def challenge_review(output: Path = ROOT / 'data/challenge/review.csv'):
+    """Export pending review with original passages; never auto-certify a human review."""
+    from setu.challenge import export_challenge_review
+
+    export_challenge_review(output)
+    typer.echo(str(output))
+
+
+@app.command()
 def validate_data():
     """Check IDs, labels and split leakage without loading model weights."""
     from setu.data import load_dataset, validate_dataset
