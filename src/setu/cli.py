@@ -29,6 +29,14 @@ def challenge_review(output: Path = ROOT / 'data/challenge/review.csv'):
 
 
 @app.command()
+def efficiency(output: Path = ROOT / 'artifacts/reports/v02/efficiency.json'):
+    """Measure temporary PostgreSQL storage and warm exact ranking, excluding encoding."""
+    from setu.efficiency import run_efficiency
+
+    typer.echo(json.dumps(run_efficiency(output)))
+
+
+@app.command()
 def validate_data():
     """Check IDs, labels and split leakage without loading model weights."""
     from setu.data import load_dataset, validate_dataset

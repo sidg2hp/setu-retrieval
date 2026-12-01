@@ -3,6 +3,7 @@
 import json
 import platform
 import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,14 @@ from setu.retrieval import LexicalIndex, dense_rank, fuse_rankings
 from setu.statistics import grouped_interval
 
 REPORTS = ROOT / 'artifacts/reports/v02'
+
+
+def run_provenance() -> dict:
+    return {'git_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip(),
+            'source_tree_dirty': subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'src',
+                                                  'configs'], cwd=ROOT).returncode != 0,
+            'recorded_at_utc': datetime.now(UTC).isoformat(),
+            'python': platform.python_version(), 'numpy': np.__version__}
 
 
 def write_new(path: Path, value: dict) -> None:
@@ -113,8 +122,8 @@ def run_challenge(split: str, output: Path = REPORTS) -> dict:
         original = query_vectors(model, texts)
         dimensions = PROTOCOL['dimensions'] if model == 'nandi' else [384]
         for dim in dimensions:
-            dv = truncate_normalize(documents, dim)
-            qv = truncate_normalize(original, dim)
+            dv = truncate_normalize(documents, dim) if model == 'nandi' else documents
+            qv = truncate_normalize(original, dim) if model == 'nandi' else original
             method = f'{model}-{dim}'
             rankings[method] = [dense_rank(v, dv, ids, 10) for v in qv]
         if model == 'nandi':
@@ -138,7 +147,7 @@ def run_challenge(split: str, output: Path = REPORTS) -> dict:
                    for m in rankings if m != 'nandi-128'}
     report = {**identity, 'split': split, 'human_reviewed': False, 'summary': summary,
               'paired_vs_nandi128': comparisons, 'rows': rows,
-              'git_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip(),
+              **run_provenance(),
               'models': MODEL_CONFIG, 'platform': platform.platform(), 'protocol': PROTOCOL}
     write_new(destination, report)
     if split == 'dev':

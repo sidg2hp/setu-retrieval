@@ -5,10 +5,11 @@ import logging
 import os
 import time
 import uuid
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import ValidationError
 
 from setu.db import make_engine
@@ -117,6 +118,28 @@ def create_app(store=None):
         if payload is None:
             raise HTTPException(404, "Benchmark run not found")
         return payload
+
+    def completed_study(name: str):
+        directory = Path(os.environ.get('SETU_STUDIES_DIR', ROOT / 'artifacts/reports/v02'))
+        path = directory / f'{name}.json'
+        if not path.is_file():
+            raise HTTPException(503, 'This study has not been prepared. Run the documented research commands.')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    @app.get('/api/v1/studies/challenge')
+    def challenge_study():
+        return completed_study('challenge')
+
+    @app.get('/api/v1/studies/efficiency')
+    def efficiency_study():
+        return completed_study('efficiency')
+
+    @app.get('/api/v1/studies/challenge/review.csv')
+    def challenge_review():
+        path = ROOT / 'data/challenge/review.csv'
+        if not path.is_file():
+            raise HTTPException(503, 'Review export has not been prepared.')
+        return FileResponse(path, media_type='text/csv', filename='setu-challenge-review.csv')
 
     if os.environ.get("SETU_SERVE_WEB") == "1":
         from fastapi.staticfiles import StaticFiles
