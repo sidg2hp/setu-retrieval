@@ -1,5 +1,17 @@
 # Verification evidence
 
+## v0.2 extension
+
+- 58 Python tests passed with the actual PostgreSQL integration variable set. Temporary storage measurements create only transaction-scoped relations and their cleanup was verified.
+- Ten browser tests passed, including four-view axe coverage, mobile explorer accessibility, actual Hindi search, filters, no-answer diagnostics and missing-study responses.
+- TypeScript/Vite production build passed; updated desktop/mobile screenshots were visually inspected.
+- All 688 committed diagnostic query/method pairs were checked against frozen inputs, and ranking metrics, grouped intervals and development selection were independently recomputed by the consistency script.
+- Historical 16-artifact and new 5-artifact manifests passed separately. Historical reports remain unchanged.
+- A fresh read-only reviewer found no Critical, Important or Minor issues in the v0.2 changes, independently checked the manifests and all query/method pairs, and ran nine focused tests. The reviewer's DB test skipped because that shell lacked the integration variable; author verification ran it against PostgreSQL.
+- Hosted Compose syntax and Caddy configuration validation passed locally. Public DNS, certificate issuance and an independent remote host have not been provisioned or verified. Human review remains pending.
+
+The historical release verification below remains the record for v0.1.
+
 Verified on 1 December 2026 before release review:
 
 - Python: 48 tests pass, with real PostgreSQL integration enabled, including release-review regressions.

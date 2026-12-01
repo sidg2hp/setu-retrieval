@@ -22,7 +22,7 @@ logger = logging.getLogger("setu.api")
 
 
 def create_app(store=None):
-    app = FastAPI(title="Setu Retrieval API", version="0.1.0")
+    app = FastAPI(title="Setu Retrieval API", version="0.2.0")
     app.state.store = store if store is not None else Store(make_engine())
     app.state.service = SearchService(app.state.store)
 

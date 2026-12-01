@@ -1,5 +1,7 @@
 # Operations
 
+For the v0.2 diagnostic protocol, reproduction commands and actual storage/timing scope, see `V02_STUDY.md`. Normal serving setup includes its committed artifacts; it does not need to rerun the study. The Failure Explorer uses read-only `/api/v1/studies/challenge` and `/api/v1/studies/efficiency` endpoints, with a CSV review download. Missing artifacts return explicit 503 responses. See `HOSTING.md` for a separately validated persistent-host recipe; a remote server is not automatically provisioned.
+
 ## Supported release shape
 
 One workspace, a fixed synthetic demonstration corpus, read-only HTTP API, one inference slot and PostgreSQL exact search. Verified development: Windows 11, Python 3.12.13, PyTorch 2.11.0+cu128, RTX 3050 Laptop 6 GB. Verified container: Linux CPU, non-root UID 10001, PyTorch 2.11.0+cpu, built static frontend and Nginx gateway.
