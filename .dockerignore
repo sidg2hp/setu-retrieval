@@ -14,3 +14,4 @@ work
 .ruff_cache
 .env
 docs/screenshots
+docs/submission

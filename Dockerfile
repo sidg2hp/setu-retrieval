@@ -13,7 +13,7 @@ WORKDIR /app
 COPY requirements-cpu.txt ./
 RUN uv pip install --system --no-cache torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
 RUN uv pip install --system --no-cache --no-deps -r requirements-cpu.txt && uv pip check --system
-RUN useradd --create-home --uid 10001 setu && mkdir -p /app/.cache && chown -R setu:setu /app
+RUN useradd --create-home --uid 10001 setu && mkdir -p /app/.cache /app/artifacts/indexes && chown -R setu:setu /app
 COPY --chown=setu:setu src ./src
 COPY --chown=setu:setu configs ./configs
 COPY --chown=setu:setu data ./data
