@@ -423,3 +423,51 @@ td.best-value strong { color: #1a5930; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* The inspector keeps labels and actual source text next to each ranked outcome. */
+.explorer .research-warning { margin-bottom: 26px; }
+.intervention-panel .panel-heading { display: block; }
+.selected-method { display: block; color: var(--teal); font-size: 11px; margin-top: 5px; }
+.inspector-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 32px 0 18px; }
+.inspector-controls label, .query-picker { display: flex; flex-direction: column; gap: 9px; font-size: 12px; font-weight: 650; min-width: 0; }
+.inspector-controls select, .query-picker select { max-width: 100%; min-width: 0; width: 100%; border: 1px solid #a9bfb0; border-radius: 7px; background: white; padding: 12px 9px; color: var(--ink); font-size: 13px; }
+.inspection-context { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.query-picker { margin: 22px 0; }
+.inspected-query { margin: 25px 0; border-left: 3px solid var(--teal); padding-left: 19px; }
+.inspected-query h2 { font-size: 25px; line-height: 1.65; margin: 10px 0; overflow-wrap: anywhere; }
+.inspected-query p { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; margin: 0; }
+.expected-passages { background: #e8f3eb; border: 1px solid #c5dac9; padding: 23px; border-radius: var(--radius); margin-bottom: 24px; }
+.expected-passages h3 { font-size: 17px; margin-bottom: 15px; }
+.expected-passages details + details { margin-top: 13px; }
+.expected-passages summary, .inspection-ranking summary { cursor: pointer; font-size: 14px; line-height: 1.7; font-weight: 600; }
+.expected-passages p, .inspection-ranking details p { font-size: 14px; line-height: 1.9; margin: 12px 0 0; }
+.inspection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 20px 0; }
+.inspection-ranking { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 21px; min-width: 0; }
+.inspection-ranking-title { min-height: 65px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; margin-bottom: 9px; }
+.inspection-ranking-title h3 { font-size: 17px; margin: 0; }
+.inspection-ranking ol { list-style: none; margin: 0; padding: 0; }
+.inspection-ranking li { display: grid; grid-template-columns: 23px minmax(0, 1fr); gap: 9px; border-top: 1px solid var(--line); padding: 18px 0; }
+.inspection-rank { font-size: 12px; color: var(--muted); padding-top: 2px; }
+.judgment { display: block; color: #6c5540; font-size: 10px; margin-bottom: 7px; }
+.judgment.relevant { color: #12633f; font-weight: 650; }
+.evidence-download { display: inline-block; margin-left: 20px; }
+.explorer .limits-section > a, .evidence-download { font-size: 13px; margin-bottom: 15px; }
+.efficiency-panel { margin-top: 35px; }
+.efficiency-panel table { min-width: 790px; }
+.efficiency-panel th, .efficiency-panel td { padding: 17px 16px; font-size: 12px; }
+.efficiency-notes { padding: 18px 23px; color: var(--muted); }
+.efficiency-notes p, .efficiency-notes li { font-size: 12px; line-height: 1.85; }
+.efficiency-notes ul { padding-left: 18px; }
+@media (max-width: 980px) {
+  .inspector-controls { grid-template-columns: 1fr; gap: 16px; }
+  .inspection-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sidebar nav { flex-wrap: wrap; gap: 4px; }
+  .nav-item { flex: 1 1 calc(50% - 4px); justify-content: flex-start; min-height: 40px; padding-left: 10px; }
+  .nav-copy strong { font-size: 11px; }
+  .inspected-query h2 { font-size: 21px; }
+  .query-picker select { font-size: 16px; }
+  .expected-passages, .inspection-ranking { padding: 18px; }
+  .evidence-download { display: block; margin-left: 0; }
+}

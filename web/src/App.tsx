@@ -5,10 +5,12 @@ import SearchLab from './SearchLab';
 
 const Evaluation = lazy(() => import('./Evaluation'));
 const Methodology = lazy(() => import('./Methodology'));
-type View = 'Search Lab' | 'Evaluation' | 'Methodology';
+const FailureExplorer = lazy(() => import('./FailureExplorer'));
+type View = 'Search Lab' | 'Evaluation' | 'Failure Explorer' | 'Methodology';
 const navigation = [
   { name: 'Search Lab' as const, icon: 'search' as const, detail: 'Find a source passage' },
   { name: 'Evaluation' as const, icon: 'chart' as const, detail: 'Explore the evidence' },
+  { name: 'Failure Explorer' as const, icon: 'document' as const, detail: 'Inspect the outcomes' },
   { name: 'Methodology' as const, icon: 'book' as const, detail: 'Understand the study' },
 ];
 
@@ -69,7 +71,7 @@ export default function App() {
     <div className="workspace">
       <header className="topbar"><div className="breadcrumb"><span>Research workbench</span>
         <span className="slash" aria-hidden="true">/</span><strong>{view}</strong></div>
-        <a className="source-link" href="https://github.com/sidg2hp/setu-retrieval" target="_blank" rel="noreferrer">
+        <a className="source-link" aria-label="View source on GitHub" href="https://github.com/sidg2hp/setu-retrieval" target="_blank" rel="noreferrer">
           <Icon name="code" size={17} /><span>View source</span><span aria-hidden="true">↗</span></a>
       </header>
 
@@ -79,7 +81,7 @@ export default function App() {
           <span>Seed the collection or activate an index on the service, then reload this page to enable search.</span></div> : null}
         <div hidden={view !== 'Search Lab'}><SearchLab methods={methods} /></div>
         <Suspense fallback={<p className="view-loading" role="status">Opening workbench…</p>}>
-          {view === 'Evaluation' ? <Evaluation /> : view === 'Methodology' ? <Methodology /> : null}
+          {view === 'Evaluation' ? <Evaluation /> : view === 'Methodology' ? <Methodology /> : view === 'Failure Explorer' ? <FailureExplorer /> : null}
         </Suspense>
       </main>
       <footer className="workspace-footer"><span>Same meaning. Different scripts.</span>

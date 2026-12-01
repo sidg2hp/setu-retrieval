@@ -14,7 +14,11 @@ await page.screenshot({ path: '../docs/screenshots/search-results.png', fullPage
 await page.getByRole('button', { name: 'Evaluation', exact: true }).click();
 await page.getByRole('table').first().waitFor();
 await page.screenshot({ path: '../docs/screenshots/evaluation.png', fullPage: true });
+await page.getByRole('button', { name: 'Failure Explorer', exact: true }).click();
+await page.getByTestId('candidate-ranking').waitFor();
+await page.screenshot({ path: '../docs/screenshots/failure-explorer.png', fullPage: true });
 await page.setViewportSize({ width: 390, height: 844 });
+await page.screenshot({ path: '../docs/screenshots/failure-explorer-mobile.png', fullPage: true });
 await page.getByRole('button', { name: 'Search Lab', exact: true }).click();
 await page.screenshot({ path: '../docs/screenshots/search-mobile.png', fullPage: true });
 await browser.close();
