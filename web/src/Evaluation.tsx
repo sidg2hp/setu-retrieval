@@ -48,7 +48,7 @@ export default function Evaluation() {
         'Agent-authored synthetic policies and queries. Human review is pending. This small collection has a ceiling effect and does not establish general retrieval quality.'}</span></div></div>
 
       <section className="evidence-panel"><div className="panel-heading"><div><h2>Retrieval quality by script</h2>
-        <p>Recall@5 measures how many known relevant passages appear in the first five results.</p></div><span className="outline-tag">Higher is better</span></div>
+        <p>Recall@5 measures the fraction of known relevant passages found in the first five results.</p></div><span className="outline-tag">Higher is better</span></div>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Retrieval quality table; scroll horizontally on small screens">
           <table><caption className="sr-only">Recall at five by retrieval method and query script</caption>
             <thead><tr><th scope="col">Retrieval method</th>{variants.map(variant => <th key={variant} scope="col">{labels[variant] ?? variant}</th>)}</tr></thead>
@@ -56,11 +56,12 @@ export default function Evaluation() {
               <th scope="row"><span className={`model-mark ${name.startsWith('nandi') ? 'nandi-mark' : ''}`} aria-hidden="true">{name.startsWith('nandi') ? 'N' : name === 'bm25' ? 'B' : 'E'}</span>{labels[name] ?? name}</th>
               {variants.map(variant => <td key={variant} className={metrics.slices[variant]['recall@5'] === bestRecall[variant] ? 'best-value' : ''}>
                 <strong>{percent(metrics.slices[variant]['recall@5'])}</strong>
+                {metrics.slices[variant]['recall@5'] === bestRecall[variant] ? <span aria-label="Highest in this run"> ★</span> : null}
                 {metrics.slices[variant].recall_interval ? <small>95% interval {percent(metrics.slices[variant].recall_interval!.low)}–{percent(metrics.slices[variant].recall_interval!.high)}</small> : null}
               </td>)}
             </tr>)}</tbody>
           </table>
-        </div><p className="table-footnote"><span className="best-key" />Highlighted values are highest in this run. Differences may be within the reported uncertainty.</p>
+        </div><p className="table-footnote"><span className="best-key" aria-hidden="true" />★ marks the highest values in this run, including ties. Differences may be within the reported uncertainty.</p>
       </section>
 
       {nandi.length ? <section className="evidence-panel compression-panel"><div className="panel-heading"><div>

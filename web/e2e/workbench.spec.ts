@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test';
 
+test('an unseeded service explains why search is unavailable on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/api/v1/methods', route => route.fulfill({ json: {
+    available: [], active_indexes: {}, processing_mode: 'local',
+  } }));
+  await page.goto('/');
+  await expect(page.getByRole('alert')).toContainText('No search index is active');
+  await expect(page.getByRole('alert')).toContainText('reload');
+  await page.getByLabel('Search query').fill('refund');
+  await expect(page.getByRole('button', { name: 'Search passages', exact: true })).toBeDisabled();
+});
+
 test('clear action and view changes preserve a deliberate search draft', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Search query').fill('Tara: मेरा रिफंड कब आएगा?');

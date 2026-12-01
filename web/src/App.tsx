@@ -39,7 +39,7 @@ export default function App() {
   }
 
   const ready = Boolean(methods?.available.length);
-  const status = ready ? 'ready' : failure ? 'offline' : 'pending';
+  const status = ready ? 'ready' : failure || methods ? 'offline' : 'pending';
   const processing = methods?.processing_mode === 'local' ? 'Local processing' : 'Hosted processing';
 
   return <div className="app-shell">
@@ -60,7 +60,7 @@ export default function App() {
       </nav>
       <div className="sidebar-foot">
         <div className="runtime-status"><span className={`status-dot ${status}`} />
-          {ready ? processing : failure ? 'Service unavailable' : 'Connecting to service'}</div>
+          {ready ? processing : failure ? 'Service unavailable' : methods ? 'Search index unavailable' : 'Connecting to service'}</div>
         <p>Open models.<br />Inspectable evidence.</p>
         <span className="sidebar-languages">हिन्दी <span aria-hidden="true">/</span> English</span>
       </div>
@@ -75,6 +75,8 @@ export default function App() {
 
       <main id="main" ref={main} tabIndex={-1}>
         {failure ? <div role="alert" className="alert">{failure} Start the local API and reload this page.</div> : null}
+        {methods && !ready ? <div role="alert" className="alert"><strong>No search index is active.</strong>
+          <span>Seed the collection or activate an index on the service, then reload this page to enable search.</span></div> : null}
         <div hidden={view !== 'Search Lab'}><SearchLab methods={methods} /></div>
         <Suspense fallback={<p className="view-loading" role="status">Opening workbench…</p>}>
           {view === 'Evaluation' ? <Evaluation /> : view === 'Methodology' ? <Methodology /> : null}
