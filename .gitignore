@@ -15,3 +15,4 @@ playwright-report/
 work/
 work-requirements.txt
 docs/demo/*.webm
+docs/submission/
