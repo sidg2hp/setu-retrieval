@@ -19,6 +19,9 @@ def test_efficiency_measures_actual_relations_and_cleans_temporary_tables():
         pytest.skip('SETU_TEST_DATABASE_URL required')
     engine = create_engine(url)
     try:
+        # A new CI database has no extension yet; never rely on another test's setup.
+        with engine.begin() as connection:
+            connection.execute(text('CREATE EXTENSION IF NOT EXISTS vector'))
         vectors = np.ones((2, 768), dtype=np.float32)
         vectors[1, 0] = 2
         result = measure_dimensions(engine, vectors, vectors, ['a', 'b'], [768, 128], 3)

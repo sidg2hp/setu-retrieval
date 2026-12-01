@@ -9,6 +9,7 @@
 - Historical 16-artifact and new 5-artifact manifests passed separately. Historical reports remain unchanged.
 - A fresh read-only reviewer found no Critical, Important or Minor issues in the v0.2 changes, independently checked the manifests and all query/method pairs, and ran nine focused tests. The reviewer's DB test skipped because that shell lacked the integration variable; author verification ran it against PostgreSQL.
 - Hosted Compose syntax and Caddy configuration validation passed locally. Public DNS, certificate issuance and an independent remote host have not been provisioned or verified. Human review remains pending.
+- Initial v0.2 CI caught a test-order dependency: the efficiency fixture had assumed pgvector's extension was already enabled by a different fixture. It now initializes the extension in its designated test database. The failure was reproduced in a newly created disposable database before the correction, and that same fresh-database scenario passed afterwards.
 
 The historical release verification below remains the record for v0.1.
 
