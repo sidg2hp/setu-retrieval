@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 1 December 2026
+
+- Refined the workbench with a forest navigation rail, larger typography, bilingual artwork and clearer search/source layouts.
+- Improved mobile navigation, query clearing, draft persistence and pending/error/index-unavailable states.
+- Made evaluation highlights visible without color and retained explicit uncertainty and protocol limitations.
+- Updated screenshots and the walkthrough; verified eight browser checks, including accessibility and real Hindi retrieval.
+
 ## 0.1.0 — 1 December 2026
 
 - Added a live Hindi-English source-search workbench and PostgreSQL/pgvector API.
