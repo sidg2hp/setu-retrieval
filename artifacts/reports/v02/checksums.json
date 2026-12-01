@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256",
+  "text_normalization": "CRLF to LF only",
+  "files": {
+    "artifacts/reports/v02/challenge-dev.json": "d0c069ab6c6e8e2537abfb9cd6b6585dce0cc8fca3aee68f0f2095a944b6f87f",
+    "artifacts/reports/v02/challenge-test.json": "ae58bcf1e4b599bfdb6fd2cc1df51481efa3c1aef5007d038c66bce80cee4c8a",
+    "artifacts/reports/v02/challenge.json": "5f81e2d1173d9d14d4b6d472bb92e4ddf405f0479c52492f1f4701c8de55e709",
+    "artifacts/reports/v02/efficiency.json": "29bf2fed7d1c29f039cae95023df531d8b018a89c58a7942a0e3deeb6be4e8ec",
+    "artifacts/reports/v02/selection.json": "f4a9240d71a653a7dacc30eac51853f3a6ca5a1b911ce85047747be56bb0bfa2"
+  }
+}

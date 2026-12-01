@@ -7,9 +7,12 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
+parser.add_argument('--scope', choices=['historical', 'v02'], default='historical')
 arguments = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 reports = root / "artifacts/reports"
+if arguments.scope == 'v02':
+    reports = reports / 'v02'
 destination = reports / "checksums.json"
 files = {
     str(path.relative_to(root)).replace("\\", "/"): hashlib.sha256(

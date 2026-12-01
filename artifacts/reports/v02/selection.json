@@ -1,0 +1,8 @@
+{
+  "queries_sha256": "acfdba68c4e9541fb3c80e15d06fe4cb7ce46ca415bf6b4c42f8f217c828c9c7",
+  "protocol_sha256": "ff5389621d24a0ef630ad5833c7ab93198fdb8644339a6290f01e3e93e82e954",
+  "corpus_hash": "c03773f63804ef92b903158b0cb15cf065bdaf235ba31cb02cb7179c735e2310",
+  "selected": "nandi-128",
+  "selected_on": "dev",
+  "rule": "development mean Recall@5; listed order breaks ties toward simplicity"
+}

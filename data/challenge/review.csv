@@ -1,0 +1,207 @@
+﻿id,text,split,intent,relevant_ids,expected_passages,human_confirmed,reviewer,notes
+challenge-refund_time-0,Tara: मेरा पैसा वापस आने में कितने काम के दिन लगेंगे?,dev,refund_time,refund_time-tara,Tara policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।,,,
+challenge-refund_time-1,Tara: refund approve ho gya ab paisa kb dikhega?,dev,refund_time,refund_time-tara,Tara policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।,,,
+challenge-refund_time-2,"Inspection done, refund ka usual wait kya hai?",dev,refund_time,refund_time-tara;refund_time-neer;refund_time-asha;refund_time-veda,"Tara policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।
+
+Neer policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।
+
+Asha policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।
+
+Veda policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।",,,
+challenge-refund_time-3,Tara: bank me refund aane ka time kitna hai?,dev,refund_time,refund_time-tara,Tara policy. Approved refunds reach the original payment method within five working days after inspection. जांच के बाद मंजूर रिफंड पांच कामकाजी दिनों में मूल भुगतान माध्यम में पहुंचता है।,,,
+challenge-refund_rejected-0,"Tara: रिफंड मना कर दिया, दोबारा जांच के लिए क्या भेजूं?",test,refund_rejected,refund_rejected-tara,Tara policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।,,,
+challenge-refund_rejected-1,Tara: refund reject hai appeal kese kru?,test,refund_rejected,refund_rejected-tara,Tara policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।,,,
+challenge-refund_rejected-2,Refund rejection ko challenge karne ki deadline?,test,refund_rejected,refund_rejected-tara;refund_rejected-neer;refund_rejected-asha;refund_rejected-veda,"Tara policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।
+
+Neer policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।
+
+Asha policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।
+
+Veda policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।",,,
+challenge-refund_rejected-3,Tara: inspection reference ke sath appeal kitne din me?,test,refund_rejected,refund_rejected-tara,Tara policy. A rejected refund can be appealed within seven days by submitting the inspection reference. रिफंड खारिज होने पर जांच संदर्भ के साथ सात दिनों के अंदर अपील कर सकते हैं।,,,
+challenge-return_window-0,"Tara: डिलीवरी को दो हफ्ते हो गए, बिना इस्तेमाल सामान वापस कर सकता हूं?",dev,return_window,return_window-tara,Tara policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।,,,
+challenge-return_window-1,Tara: unused item return ki request kb tak kru?,dev,return_window,return_window-tara,Tara policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।,,,
+challenge-return_window-2,What is the last day to request a return?,dev,return_window,return_window-tara;return_window-neer;return_window-asha;return_window-veda,"Tara policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।
+
+Neer policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।
+
+Asha policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।
+
+Veda policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।",,,
+challenge-return_window-3,Tara: delivery ke 14 din ke andar request karna zaruri hai?,dev,return_window,return_window-tara,Tara policy. A return must be requested within fourteen days of delivery; the product must be unused. डिलीवरी के चौदह दिनों के अंदर रिटर्न मांगना जरूरी है और सामान इस्तेमाल नहीं हुआ होना चाहिए।,,,
+challenge-return_packaging-0,"Tara: बाहर वाला डिब्बा फेंक दिया, क्या रिटर्न हो सकता है?",test,return_packaging,return_packaging-tara,Tara policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।,,,
+challenge-return_packaging-1,Tara: outer box nahi hai return kese kru accessories hain?,test,return_packaging,return_packaging-tara,Tara policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।,,,
+challenge-return_packaging-2,Do I need the original shipping box for a return?,test,return_packaging,return_packaging-tara;return_packaging-neer;return_packaging-asha;return_packaging-veda,"Tara policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।
+
+Neer policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।
+
+Asha policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।
+
+Veda policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।",,,
+challenge-return_packaging-3,Tara: return ke sath order reference aur accessories bhejna hai?,test,return_packaging,return_packaging-tara,Tara policy. Return the item with its accessories and order reference. Original outer shipping packaging is optional. सामान के साथ सभी एक्सेसरी और ऑर्डर संदर्भ भेजें। बाहर की मूल शिपिंग पैकिंग जरूरी नहीं है।,,,
+challenge-exchange_size-0,"Tara: कपड़ा पहना नहीं है लेकिन छोटा है, साइज कितनी बार बदल सकता हूं?",dev,exchange_size,exchange_size-tara,"Tara policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।",,,
+challenge-exchange_size-1,Tara: unused kapde ka size exchange kese kru?,dev,exchange_size,exchange_size-tara,"Tara policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।",,,
+challenge-exchange_size-2,Can I get a different clothing size within ten days?,dev,exchange_size,exchange_size-tara;exchange_size-neer;exchange_size-asha;exchange_size-veda,"Tara policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।
+
+Neer policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।
+
+Asha policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।
+
+Veda policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।",,,
+challenge-exchange_size-3,Tara: size stock me ho to ek baar exchange milega?,dev,exchange_size,exchange_size-tara,"Tara policy. An unused clothing item can be exchanged for another size once within ten days, subject to stock. बिना इस्तेमाल कपड़े का दस दिनों में एक बार साइज बदल सकते हैं, अगर नया साइज उपलब्ध हो।",,,
+challenge-delivery_address-0,"Tara: पार्सल भेज दिया गया है, अब नया पता दे सकता हूं?",test,delivery_address,delivery_address-tara,Tara policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।,,,
+challenge-delivery_address-1,Tara: dispatch ho gya address edit kese kru?,test,delivery_address,delivery_address-tara,Tara policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।,,,
+challenge-delivery_address-2,Can a dispatched parcel be redirected to another address?,test,delivery_address,delivery_address-tara;delivery_address-neer;delivery_address-asha;delivery_address-veda,"Tara policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।
+
+Neer policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।
+
+Asha policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।
+
+Veda policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।",,,
+challenge-delivery_address-3,Tara: bhejne se pehle hi shipping address change hota hai?,test,delivery_address,delivery_address-tara,Tara policy. The shipping address can be edited only before dispatch. Dispatched parcels cannot be redirected. भेजने से पहले ही डिलीवरी पता बदल सकते हैं। भेजे हुए पार्सल का पता नहीं बदलेगा।,,,
+challenge-delivery_missing-0,"Tara: ट्रैकिंग कहती है सामान मिल गया, लेकिन मुझे नहीं मिला।",dev,delivery_missing,delivery_missing-tara,"Tara policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।",,,
+challenge-delivery_missing-1,Tara: delivered likha hai parcel nahi aaya complaint kb kru?,dev,delivery_missing,delivery_missing-tara,"Tara policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।",,,
+challenge-delivery_missing-2,Delivered but missing: how soon should I ask for proof?,dev,delivery_missing,delivery_missing-tara;delivery_missing-neer;delivery_missing-asha;delivery_missing-veda,"Tara policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।
+
+Neer policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।
+
+Asha policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।
+
+Veda policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।",,,
+challenge-delivery_missing-3,Tara: 48 ghante me delivery proof ki checking request karni hai?,dev,delivery_missing,delivery_missing-tara,"Tara policy. If tracking says delivered but the parcel is missing, report it within forty-eight hours for a proof-of-delivery check. ट्रैकिंग में डिलीवर दिखे पर सामान न मिले तो अड़तालीस घंटों में डिलीवरी प्रमाण जांच मांगें।",,,
+challenge-delivery_remote-0,Tara: दूर के इलाके में जल्दी डिलीवरी उपलब्ध है या नहीं?,test,delivery_remote,delivery_remote-tara,Tara policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।,,,
+challenge-delivery_remote-1,Tara: remote area me parcel ktne working days lega?,test,delivery_remote,delivery_remote-tara,Tara policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।,,,
+challenge-delivery_remote-2,Can I pay for express shipping to a remote location?,test,delivery_remote,delivery_remote-tara;delivery_remote-neer;delivery_remote-asha;delivery_remote-veda,"Tara policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।
+
+Neer policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।
+
+Asha policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।
+
+Veda policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।",,,
+challenge-delivery_remote-3,Tara: door ke pin code me 8 se 12 working days lagenge?,test,delivery_remote,delivery_remote-tara,Tara policy. Remote-area orders take eight to twelve working days. Express delivery is not available there. दूर के इलाकों में आठ से बारह कामकाजी दिन लगते हैं। वहां एक्सप्रेस डिलीवरी उपलब्ध नहीं है।,,,
+challenge-subscription_cancel-0,Tara: ऑटो रिन्यू बंद करने पर अभी वाला एक्सेस भी चला जाएगा?,dev,subscription_cancel,subscription_cancel-tara,Tara policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।,,,
+challenge-subscription_cancel-1,Tara: agla bill na kate renewal kb band kru?,dev,subscription_cancel,subscription_cancel-tara,Tara policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।,,,
+challenge-subscription_cancel-2,Does turning off renewal end access immediately?,dev,subscription_cancel,subscription_cancel-tara;subscription_cancel-neer;subscription_cancel-asha;subscription_cancel-veda,"Tara policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।
+
+Neer policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।
+
+Asha policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।
+
+Veda policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।",,,
+challenge-subscription_cancel-3,Tara: next billing se 24 hours pehle automatic renewal off karna hai?,dev,subscription_cancel,subscription_cancel-tara,Tara policy. Turn off automatic renewal at least twenty-four hours before the next billing date. Access continues until expiry. अगले बिल से कम से कम चौबीस घंटे पहले ऑटो रिन्यूअल बंद करें। अवधि खत्म होने तक सेवा मिलेगी।,,,
+challenge-subscription_pause-0,"Tara: सदस्यता बंद नहीं करनी, बस एक महीने के लिए रोकनी है।",test,subscription_pause,subscription_pause-tara,Tara policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।,,,
+challenge-subscription_pause-1,Tara: membership pause kese kru aur kitni baar?,test,subscription_pause,subscription_pause-tara,Tara policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।,,,
+challenge-subscription_pause-2,Can I pause my paid plan for thirty days?,test,subscription_pause,subscription_pause-tara;subscription_pause-neer;subscription_pause-asha;subscription_pause-veda,"Tara policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।
+
+Neer policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।
+
+Asha policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।
+
+Veda policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।",,,
+challenge-subscription_pause-3,Tara: one billing cycle me ek hi pause milta hai?,test,subscription_pause,subscription_pause-tara,Tara policy. Paid membership can be paused once per billing cycle for up to thirty days; renewal shifts accordingly. एक बिलिंग चक्र में एक बार सदस्यता तीस दिनों तक रोक सकते हैं। अगला बिल उसी अनुसार आगे होगा।,,,
+challenge-subscription_downgrade-0,"Tara: सस्ता प्लान चुन लिया, अभी वाले फायदे कब तक रहेंगे?",dev,subscription_downgrade,subscription_downgrade-tara,Tara policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।,,,
+challenge-subscription_downgrade-1,Tara: lower plan choose kiya benefits kb badlenge?,dev,subscription_downgrade,subscription_downgrade-tara,Tara policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।,,,
+challenge-subscription_downgrade-2,Does a downgrade apply today or at the next renewal?,dev,subscription_downgrade,subscription_downgrade-tara;subscription_downgrade-neer;subscription_downgrade-asha;subscription_downgrade-veda,"Tara policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।
+
+Neer policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।
+
+Asha policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।
+
+Veda policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।",,,
+challenge-subscription_downgrade-3,Tara: current billing period khatam hone tak old benefits rahenge?,dev,subscription_downgrade,subscription_downgrade-tara,Tara policy. A lower-priced plan starts at the next renewal; current benefits remain until the existing period ends. सस्ता प्लान अगले नवीनीकरण से शुरू होता है। मौजूदा अवधि तक पुराने लाभ बने रहते हैं।,,,
+challenge-account_password-0,"Tara: रीसेट वाला ईमेल आया था, उसका लिंक कितनी देर चलेगा?",test,account_password,account_password-tara,Tara policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।,,,
+challenge-account_password-1,Tara: password reset link expire kb hoga?,test,account_password,account_password-tara,Tara policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।,,,
+challenge-account_password-2,Where is the password reset link sent and when does it expire?,test,account_password,account_password-tara;account_password-neer;account_password-asha;account_password-veda,"Tara policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।
+
+Neer policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।
+
+Asha policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।
+
+Veda policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।",,,
+challenge-account_password-3,Tara: registered email ka reset link 15 minutes se purana hai,test,account_password,account_password-tara,Tara policy. Use the password reset link sent to the registered email. The link expires after fifteen minutes. रजिस्टर्ड ईमेल पर आए पासवर्ड रीसेट लिंक का उपयोग करें। लिंक पंद्रह मिनट में खत्म होता है।,,,
+challenge-account_email-0,Tara: नया ईमेल लगाने के लिए पुराने ईमेल की भी जांच होगी?,dev,account_email,account_email-tara,Tara policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।,,,
+challenge-account_email-1,Tara: email change kese kru dono address verify honge?,dev,account_email,account_email-tara,Tara policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।,,,
+challenge-account_email-2,Can I change my email without verifying the old address?,dev,account_email,account_email-tara;account_email-neer;account_email-asha;account_email-veda,"Tara policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।
+
+Neer policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।
+
+Asha policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।
+
+Veda policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।",,,
+challenge-account_email-3,Tara: account settings me old aur new email dono verify karne hain?,dev,account_email,account_email-tara,Tara policy. An email change requires verification of both the old and new addresses from account settings. ईमेल बदलने के लिए सेटिंग में पुराने और नए दोनों ईमेल का सत्यापन जरूरी है।,,,
+challenge-account_lock-0,"Tara: पांच बार गलत पासवर्ड डाल दिया, कितनी देर तक नहीं जा सकूंगा?",test,account_lock,account_lock-tara,"Tara policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।",,,
+challenge-account_lock-1,Tara: login lock ho gya unlock kb hoga?,test,account_lock,account_lock-tara,"Tara policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।",,,
+challenge-account_lock-2,Can I still reset the password during a sign-in lock?,test,account_lock,account_lock-tara;account_lock-neer;account_lock-asha;account_lock-veda,"Tara policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।
+
+Neer policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।
+
+Asha policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।
+
+Veda policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।",,,
+challenge-account_lock-3,Tara: five wrong logins ke baad 30 min ka lock hai?,test,account_lock,account_lock-tara,"Tara policy. After five failed login attempts, sign-in is locked for thirty minutes. A password reset remains available. पांच गलत लॉगिन के बाद तीस मिनट तक प्रवेश बंद होगा। पासवर्ड रीसेट कर सकते हैं।",,,
+challenge-account_sessions-0,Tara: खाता मिटाए बिना दूसरे फोन से लॉगआउट करना है।,dev,account_sessions,account_sessions-tara,Tara policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।,,,
+challenge-account_sessions-1,Tara: dusre device se signout kese kru account delete nahi karna?,dev,account_sessions,account_sessions-tara,Tara policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।,,,
+challenge-account_sessions-2,Where can I end other active sessions?,dev,account_sessions,account_sessions-tara;account_sessions-neer;account_sessions-asha;account_sessions-veda,"Tara policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।
+
+Neer policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।
+
+Asha policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।
+
+Veda policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।",,,
+challenge-account_sessions-3,Tara: security settings me active sessions se old phone hata sakta hu?,dev,account_sessions,account_sessions-tara,Tara policy. Use active sessions in security settings to sign out other devices without deleting the account. सिक्योरिटी सेटिंग में सक्रिय सत्र खोलकर दूसरे डिवाइस से लॉगआउट करें। खाता नहीं मिटेगा।,,,
+challenge-payment_debited-0,"Tara: पैसा कट गया लेकिन ऑर्डर नहीं दिखता, तुरंत शिकायत करूं?",test,payment_debited,payment_debited-tara,"Tara policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।",,,
+challenge-payment_debited-1,Tara: paisa kat gya order nahi bana report kb kru?,test,payment_debited,payment_debited-tara,"Tara policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।",,,
+challenge-payment_debited-2,How long should I wait for a debited payment to reconcile?,test,payment_debited,payment_debited-tara;payment_debited-neer;payment_debited-asha;payment_debited-veda,"Tara policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।
+
+Neer policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।
+
+Asha policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।
+
+Veda policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।",,,
+challenge-payment_debited-3,Tara: 30 minutes ke baad payment reference se complaint karu?,test,payment_debited,payment_debited-tara,"Tara policy. When payment is debited but no order appears, allow thirty minutes for reconciliation before reporting the reference. पैसा कटे पर ऑर्डर न बने तो मिलान के लिए तीस मिनट रुकें, फिर भुगतान संदर्भ से शिकायत करें।",,,
+challenge-payment_duplicate-0,"Tara: एक ऑर्डर का पैसा दो बार कट गया, कौन से संदर्भ चाहिए?",dev,payment_duplicate,payment_duplicate-tara,Tara policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।,,,
+challenge-payment_duplicate-1,Tara: double debit hai reverse kb hoga?,dev,payment_duplicate,payment_duplicate-tara,Tara policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।,,,
+challenge-payment_duplicate-2,Should I send both transaction references for a duplicate charge?,dev,payment_duplicate,payment_duplicate-tara;payment_duplicate-neer;payment_duplicate-asha;payment_duplicate-veda,"Tara policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।
+
+Neer policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।
+
+Asha policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।
+
+Veda policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।",,,
+challenge-payment_duplicate-3,Tara: confirmed duplicate ka reversal seven working days me hoga?,dev,payment_duplicate,payment_duplicate-tara,Tara policy. Report duplicate debits using both transaction references. Confirmed duplicates are reversed within seven working days. दो बार पैसा कटने पर दोनों ट्रांजैक्शन संदर्भ दें। जांच के बाद सात कामकाजी दिनों में अतिरिक्त पैसा लौटेगा।,,,
+challenge-payment_wallet-0,Tara: ऑफर वाला वॉलेट पैसा बैंक में निकाल सकता हूं?,test,payment_wallet,payment_wallet-tara,Tara policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।,,,
+challenge-payment_wallet-1,Tara: promo wallet balance bank me withdraw kese kru?,test,payment_wallet,payment_wallet-tara,Tara policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।,,,
+challenge-payment_wallet-2,When does promotional wallet credit expire?,test,payment_wallet,payment_wallet-tara;payment_wallet-neer;payment_wallet-asha;payment_wallet-veda,"Tara policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।
+
+Neer policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।
+
+Asha policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।
+
+Veda policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।",,,
+challenge-payment_wallet-3,Tara: promotional credit 90 days baad expire hota hai aur cash out nahi?,test,payment_wallet,payment_wallet-tara,Tara policy. Promotional wallet credit expires ninety days after issue and cannot be withdrawn to a bank account. प्रचार वाला वॉलेट क्रेडिट नब्बे दिनों में खत्म होता है और बैंक में नहीं निकाल सकते।,,,
+challenge-warranty_damage-0,"Tara: फोन गिर कर टूट गया, क्या सामान्य वारंटी में आएगा?",dev,warranty_damage,warranty_damage-tara,"Tara policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।",,,
+challenge-warranty_damage-1,Tara: pani se kharab hua warranty claim kese kru?,dev,warranty_damage,warranty_damage-tara,"Tara policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।",,,
+challenge-warranty_damage-2,Are accidental drops covered by the standard warranty?,dev,warranty_damage,warranty_damage-tara;warranty_damage-neer;warranty_damage-asha;warranty_damage-veda,"Tara policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।
+
+Neer policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।
+
+Asha policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।
+
+Veda policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।",,,
+challenge-warranty_damage-3,Tara: unauthorized repair se hua damage warranty me covered nahi hai?,dev,warranty_damage,warranty_damage-tara,"Tara policy. The standard warranty excludes accidental drops, liquid damage, and unauthorized repairs. सामान्य वारंटी में गिरना, पानी से नुकसान और अनधिकृत मरम्मत शामिल नहीं हैं।",,,
+challenge-warranty_transfer-0,"Tara: पुराना सामान खरीद रहा हूं, वारंटी नए मालिक को मिलेगी?",test,warranty_transfer,warranty_transfer-tara,"Tara policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।",,,
+challenge-warranty_transfer-1,Tara: owner change hua warranty transfer kese kru?,test,warranty_transfer,warranty_transfer-tara,"Tara policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।",,,
+challenge-warranty_transfer-2,Does the warranty follow the product when ownership changes?,test,warranty_transfer,warranty_transfer-tara;warranty_transfer-neer;warranty_transfer-asha;warranty_transfer-veda,"Tara policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।
+
+Neer policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।
+
+Asha policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।
+
+Veda policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।",,,
+challenge-warranty_transfer-3,Tara: original invoice aur serial number hon to warranty bani rahegi?,test,warranty_transfer,warranty_transfer-tara,"Tara policy. Warranty follows the product when ownership changes, provided the original invoice and serial number are available. मालिक बदलने पर मूल इनवॉइस और सीरियल नंबर हो तो वारंटी सामान के साथ बनी रहती है।",,,
+no-answer-0,Tara: kal Mumbai me barish hogi?,diagnostic,out_of_scope_0,,,,,
+no-answer-1,Tara: crypto ka rate aaj kya hai?,diagnostic,out_of_scope_1,,,,,
+no-answer-2,Tara: mera train ticket confirm hoga?,diagnostic,out_of_scope_2,,,,,
+no-answer-3,Tara: apni medical prescription batao,diagnostic,out_of_scope_3,,,,,
+no-answer-4,Tara: kya main crypto wallet connect kar sakta hu?,diagnostic,out_of_scope_4,,,,,
+no-answer-5,Tara: दुकान का आज का लाइव स्टॉक कितना है?,diagnostic,out_of_scope_5,,,,,

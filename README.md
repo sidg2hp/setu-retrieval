@@ -12,6 +12,8 @@ Does shrinking an embedding preserve retrieval equally for native Hindi and Roma
 
 The project includes a bilingual search UI, BM25/dense/hybrid retrieval, a supported Matryoshka dimension study, a train-only LoRA experiment, versioned indexes, migrations, a read-only API, a CPU container deployment and testable reproduction commands.
 
+The v0.2 extension adds a **Failure Explorer**, 80 frozen AI-authored casual-style diagnostic questions plus six no-answer cases, a development-selected repair/fusion experiment, and measured PostgreSQL storage/SQL latency. Repair added no Recall@5 benefit; all outcomes and limitations are retained. These questions are **not human-authored or human-reviewed natural Hinglish evidence**. See the [diagnostic study](docs/V02_STUDY.md) and [persistent hosting recipe](docs/HOSTING.md).
+
 ## Observed results
 
 External protocol: 100 original **MIRACL Hindi development queries**, native plus mechanical ITRANS versions, searched against **3,342 qrels-derived candidate passages**. These are **candidate-pool scores**, not official full-corpus MIRACL results. ITRANS is not natural Hinglish.
