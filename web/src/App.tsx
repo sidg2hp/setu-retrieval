@@ -76,6 +76,7 @@ export default function App() {
       </header>
 
       <main id="main" ref={main} tabIndex={-1}>
+        {methods?.processing_mode === 'hosted_lexical' ? <div className="hosting-scope" role="note"><strong>Free research demo · live BM25 search</strong><p>Search the 160 fictional Hindi/English passages with the lexical baseline. Dense model inference and PostgreSQL are not running here; unavailable methods are disabled. Evaluation and Failure Explorer display the original recorded experiments.</p></div> : null}
         {failure ? <div role="alert" className="alert">{failure} Start the local API and reload this page.</div> : null}
         {methods && !ready ? <div role="alert" className="alert"><strong>No search index is active.</strong>
           <span>Seed the collection or activate an index on the service, then reload this page to enable search.</span></div> : null}

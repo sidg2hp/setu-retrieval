@@ -1,0 +1,12 @@
+{
+  "name": "setu-public-demo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "npm --prefix web run build && node scripts/prepare-vercel.mjs",
+    "test:hosting": "node scripts/prepare-vercel.mjs && node --test hosting/*.test.mjs"
+  }
+}

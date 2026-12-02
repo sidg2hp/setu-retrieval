@@ -1,6 +1,6 @@
 # Persistent single-host deployment
 
-The current public demo is a temporary tunnel to a laptop. This recipe is the prepared replacement: one independent Linux Docker host, PostgreSQL/pgvector on a private container network, the existing bounded Nginx gateway, and Caddy for public TLS. It is not a claim that a remote server has been provisioned or verified. No paid resource or account has been created.
+The full-model demo uses a temporary tunnel to a laptop. The [free Vercel research demo](VERCEL_DEMO.md) independently serves lexical search and recorded studies; it does not host these models or PostgreSQL. This recipe is the prepared replacement for the full-model tunnel: one independent Linux Docker host, PostgreSQL/pgvector on a private container network, the existing bounded Nginx gateway, and Caddy for public TLS. It is not a claim that a remote server has been provisioned or verified. No paid resource or account has been created.
 
 ## Provisioning prerequisites
 

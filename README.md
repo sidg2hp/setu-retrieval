@@ -2,6 +2,8 @@
 
 **Search across scripts. Measure what survives compression.**
 
+[Open the free research demo](https://setu-sidg.vercel.app) · [Hosted scope and setup](docs/VERCEL_DEMO.md). The free deployment runs real BM25 search and the recorded study explorers; dense inference remains available in the full CPU/PostgreSQL deployment.
+
 Setu is a Hindi–English retrieval workbench and reproducible study of script robustness and compact embeddings. It combines a live PostgreSQL-backed search application with controlled experiments on FrontiersMind's EmbeddingNandi-150M and multilingual E5-small.
 
 ![Setu search workbench](docs/screenshots/search-desktop.png)

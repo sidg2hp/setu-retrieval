@@ -1,0 +1,12 @@
+.venv/
+.git/
+web/node_modules/
+artifacts/cache/
+artifacts/models/
+artifacts/indexes/
+work/
+docs/demo/
+docs/submission/
+test-results/
+playwright-report/
+*.log

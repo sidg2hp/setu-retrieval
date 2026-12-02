@@ -1,0 +1,152 @@
+[
+  {
+    "query": "Tara: मेरा रिफंड कब आएगा?",
+    "ranking": [
+      [
+        "refund_time-tara",
+        4.215245019310082
+      ],
+      [
+        "refund_rejected-tara",
+        4.101199610701062
+      ],
+      [
+        "refund_time-asha",
+        3.0597088285649927
+      ],
+      [
+        "refund_time-neer",
+        3.0597088285649927
+      ],
+      [
+        "refund_time-veda",
+        3.0597088285649927
+      ]
+    ]
+  },
+  {
+    "query": "Tara: mera refund kab aayega?",
+    "ranking": [
+      [
+        "refund_rejected-tara",
+        4.783673387835856
+      ],
+      [
+        "refund_rejected-asha",
+        3.659400764554184
+      ],
+      [
+        "refund_rejected-neer",
+        3.659400764554184
+      ],
+      [
+        "refund_rejected-veda",
+        3.659400764554184
+      ],
+      [
+        "warranty_damage-tara",
+        1.2235867434472374
+      ]
+    ]
+  },
+  {
+    "query": "Neer: dispatch ke baad shipping address change hoga?",
+    "ranking": [
+      [
+        "delivery_address-neer",
+        10.31245883213044
+      ],
+      [
+        "delivery_address-asha",
+        9.18818620884877
+      ],
+      [
+        "delivery_address-tara",
+        9.18818620884877
+      ],
+      [
+        "delivery_address-veda",
+        9.18818620884877
+      ],
+      [
+        "account_email-neer",
+        4.783673387835856
+      ]
+    ]
+  },
+  {
+    "query": "refund refund working days",
+    "ranking": [
+      [
+        "refund_rejected-asha",
+        8.067325179071835
+      ],
+      [
+        "refund_rejected-neer",
+        8.067325179071835
+      ],
+      [
+        "refund_rejected-tara",
+        8.067325179071835
+      ],
+      [
+        "refund_rejected-veda",
+        8.067325179071835
+      ],
+      [
+        "refund_time-asha",
+        2.5896828538756163
+      ]
+    ]
+  },
+  {
+    "query": "zzzzunmatchedtoken",
+    "ranking": [
+      [
+        "account_delete-asha",
+        0.0
+      ],
+      [
+        "account_delete-neer",
+        0.0
+      ],
+      [
+        "account_delete-tara",
+        0.0
+      ],
+      [
+        "account_delete-veda",
+        0.0
+      ],
+      [
+        "account_email-asha",
+        0.0
+      ]
+    ]
+  },
+  {
+    "query": "Tara: password reset link",
+    "ranking": [
+      [
+        "account_password-tara",
+        11.83900496567844
+      ],
+      [
+        "account_password-asha",
+        10.75857946189497
+      ],
+      [
+        "account_password-neer",
+        10.75857946189497
+      ],
+      [
+        "account_password-veda",
+        10.75857946189497
+      ],
+      [
+        "account_lock-tara",
+        6.802076593571481
+      ]
+    ]
+  }
+]

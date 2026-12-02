@@ -471,3 +471,7 @@ td.best-value strong { color: #1a5930; }
   .expected-passages, .inspection-ranking { padding: 18px; }
   .evidence-download { display: block; margin-left: 0; }
 }
+/* The hosted lexical boundary is visible across all research views. */
+.hosting-scope { border: 1px solid #d4c29c; border-left: 4px solid #ab7b26; background: #fffaed; padding: 16px 20px; margin-bottom: 28px; color: #534323; font-size: 14px; line-height: 1.65; }
+.hosting-scope strong { font-size: 15px; }
+.hosting-scope p { margin: 6px 0 0; }

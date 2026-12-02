@@ -14,5 +14,7 @@ test-results/
 playwright-report/
 work/
 work-requirements.txt
+hosting/_data/
+.vercel/
 docs/demo/*.webm
 docs/submission/

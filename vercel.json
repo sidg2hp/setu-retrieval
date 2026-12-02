@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "installCommand": "npm --prefix web ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "web/dist",
+  "functions": {
+    "api/router.mjs": { "includeFiles": "hosting/_data/**", "maxDuration": 10 }
+  },
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "/api/router?path=:path*" },
+    {
+      "source": "/health/:state",
+      "destination": "/api/router?path=health/:state"
+    }
+  ]
+}
